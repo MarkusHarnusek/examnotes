@@ -1,0 +1,49 @@
+/* Page styles use the converter's design tokens, set by the `markdown-theme` class on <html>. */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: var(--md-bg);
+	color: var(--md-text);
+	font-family: var(--md-font-sans);
+	font-size: var(--md-text-md);
+	line-height: var(--md-line-height);
+}
+
+/* Same inverted selection as the converter output */
+::selection {
+	background-color: var(--md-selection);
+	color: var(--md-selection-text);
+}
+
+main {
+	max-width: calc(var(--md-measure) + 2 * var(--md-space-6));
+	margin: 0 auto;
+	padding: var(--md-space-6);
+}
+
+h1 {
+	margin: 0 0 var(--md-gap);
+	font-size: var(--md-heading-1);
+	line-height: var(--md-line-height-tight);
+}
+
+p {
+	margin: 0 0 var(--md-space-6);
+	color: var(--md-text-muted);
+}
+
+.note-frame {
+	height: 28rem;
+	border: var(--md-border-width) solid var(--md-border);
+	border-radius: var(--md-radius-lg);
+	overflow: hidden;
+}
+
+.note-frame > * {
+	padding: var(--md-space-4) var(--md-space-6);
+}

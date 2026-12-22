@@ -1,0 +1,18 @@
+#meta
+title: Derivatives
+subject: Math
+#metae
+
+# Derivatives
+
+A derivative is the **rate of change** of a function.
+
+#ih Power rule
+#ib The derivative of x^n is n * x^(n-1).
+
+#cal
+f(x) = x^3
+f'(x) = 3x^2
+#cal
+
+#src[Derivative on Wikipedia](https://en.wikipedia.org/wiki/Derivative)
