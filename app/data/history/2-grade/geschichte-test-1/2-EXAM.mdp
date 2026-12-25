@@ -1,0 +1,366 @@
+#meta
+title: Geschichte Test 1. Semester (3. Klasse)
+subject: Geschichte
+topic: Industrielle Revolution
+description: Industrielle Revolution, Umweltgeschite & Soziale Frage
+tags: Industrielle Revolution, Technikgeschichte, Umweltgeschichte, Soziale Frage, Sozialismus
+author: Markus Harnusek
+language: de
+created: 2026-12-25
+updated: 2026-12-25
+exam: 2026-12-23
+difficulty: 2
+#metae
+
+# Geschichte Test 1. Semester (3. Klasse)
+
+## Wichtige Begriffe
+
+#cards[Wichtige Begriffe]
+#card Industrielle Revolution :: Prozess, in dem technische Neuerungen und Erfindungen die Industrialisierung rasch vorantrieben. Beginn im 18. Jahrhundert in England.
+#card Fruchtwechselwirtschaft :: Jährlicher Wechsel der Anbauprodukte ohne Brache, mit höheren Erträgen als bei der Dreifelderwirtschaft.
+#card Puritaner :: Streng calvinistische englische Protestanten, die wirtschaftlichen Erfolg als Zeichen der Gunst Gottes sahen.
+#card Wirtschaftsliberalismus :: Lehre vom freien Markt ohne staatliche Eingriffe, bekanntester Vertreter ist Adam Smith.
+#card Fabriksystem :: Zentralisierte Produktion mit Kontrolle und strenger zeitlicher Ordnung.
+#card Massenproduktion :: Schnelle Herstellung gleicher Güter in sehr großen Mengen.
+#card Maschinensturm :: Gewaltsame Zerstörung von Maschinen aus Angst um die eigene Existenz.
+#card Landflucht :: Massenhafte Abwanderung vom Land in die Städte.
+#card Digital Divide :: Kluft zwischen entwickelten und weniger entwickelten Staaten beim Zugang zu Kommunikations- und Informationstechnologien.
+#card Deindustrialisierung :: Bedeutungsverlust der Industrie zugunsten des Dienstleistungssektors.
+#card Umweltgeschichte :: Forschungsdisziplin zur Wechselwirkung zwischen Mensch und Natur.
+#card Neolithische Revolution :: Übergang zu Sesshaftigkeit, Ackerbau und Viehzucht vor rund 10 000 Jahren.
+#card Kleine Eiszeit :: Kühle Phase von ca. 1450 bis 1850 mit Missernten und Hungersnöten.
+#card Soziale Frage :: Missstände der Industrialisierung und die Suche nach Lösungen, Begriff ab etwa 1830.
+#card Bettgeher :: Person, die in einer fremden Wohnung für einige Stunden ein Bett mietet.
+#card Klassengesellschaft :: Nach Marx der Gegensatz zwischen der Klasse der Eigentümer und der Klasse der besitzlosen Arbeiter.
+#card Proletarier :: Besitzloser Lohnarbeiter, der nur seine Arbeitskraft verkaufen kann.
+#card Mehrwert :: Wert, den die Arbeiter über ihren Lohn hinaus schaffen und den der Kapitalist behält.
+#card Kommunismus :: Klassenlose Gesellschaft ohne Privateigentum an Produktionsmitteln.
+#card Gewerkschaft :: Zusammenschluss von Arbeitnehmern zur Vertretung ihrer Interessen.
+#cardse
+
+## Kurzüberblick
+
+#exam[Kurzüberblick](pass 50%)
+
+#q(1p) In welchem Land begann die Industrielle Revolution?
+#mc
+[ ] Deutschland
+[x] England
+[ ] Frankreich
+[ ] USA
+#qe
+
+#q(2p) Welche Faktoren begünstigten die frühe Industrialisierung dieses Landes?
+#mc
+[x] Starkes Bevölkerungswachstum
+[x] Vorkommen von Kohle und Erz
+[ ] Strenge Zunftregeln
+[x] Kolonien als Rohstofflieferanten und Märkte
+[ ] Staatliches Wirtschaftsmonopol
+#explain Zünfte und staatliche Monopole hemmen den freien Wettbewerb. Ihr Wegfall förderte die Entwicklung.
+#qe
+
+#q(1p) Worin bestand die entscheidende Verbesserung von James Watt?
+#mc
+[ ] Er ersetzte Kohle durch Erdöl.
+[x] Er ließ den Dampf in einem eigenen Gefäß kondensieren.
+[ ] Er baute die Maschine erstmals auf Schienen.
+[ ] Er trieb den Kolben mit Wasserkraft an.
+#explain Der Zylinder bleibt heiß, und der Wirkungsgrad steigt.
+#qe
+
+#q(3p) Ordne jeder Industriellen Revolution ihre typische Technik zu.
+#match
+Erste :: Dampfmaschine und mechanischer Webstuhl
+Zweite :: Elektrizität, Chemie und Verbrennungsmotor
+Dritte :: Mikroelektronik und Gentechnologie
+:: Buchdruck und Karavelle
+#qe
+
+#q(2p) Was versteht man unter der "sozialen Frage"?
+#a Der Begriff entstand um 1830. Er bezeichnet die Missstände der Industrialisierung, also den Gegensatz zwischen reichen Unternehmern und der verarmten Arbeiterschaft (niedrige Löhne, schlechte Wohnungen und Ernährung), und die Suche nach Lösungen.
+#qe
+
+#q(1p) Wer verfasste das Kommunistische Manifest?
+#mc
+[ ] Adam Smith und Robert Owen
+[x] Karl Marx und Friedrich Engels
+[ ] Victor Adler und Ferdinand Lassalle
+[ ] Charles Fourier und Henri de Saint-Simon
+#qe
+
+#q(1p) Die Volksabstimmung von 1978 verhinderte in Österreich die Inbetriebnahme des Atomkraftwerks {{Zwentendorf}}.
+#qe
+
+#q(2p) Nenne je zwei Belastungen durch die Industrialisierung für die Luft und für Gewässer oder Böden.
+#a **Luft:** Rauch, Schwefeldioxid und CO₂ aus der Verbrennung von Kohle (zwei davon).
+
+**Gewässer und Böden:** Abwasser, Blei, Quecksilber, Cadmium, später Düngemittel (zwei davon).
+#qe
+
+#exame
+
+## Vollständige Prüfung
+
+#exam[Vollständige Prüfung](pass 50%, paged)
+
+#q(2p) Bringe die Entwicklungen im Schiffsbau in die richtige zeitliche Reihenfolge.
+#order
+Floß und Einbaum
+Handelsschiffe der Phönizier
+Kogge der Hansestädte
+Schiffe der Entdeckungsfahrt des Kolumbus
+Dampfschiff
+Standardisiertes Containerschiff
+#qe
+
+#q(4p) Erkläre, warum Gutenbergs Druckverfahren in Europa erfolgreich war, und beschreibe seine Bedeutung für die Reformation.
+#hint Denke an die Zahl der Schriftzeichen und an das Material.
+#a **Erfolg:** Das Alphabet braucht nur 26 Buchstaben und einige Satzzeichen, während China mehrere Tausend Zeichen kennt. Die Lettern waren beweglich und wiederverwendbar. Dazu kamen eine harte, leicht einschmelzbare Legierung, eine ölhaltige Druckerschwärze und die Druckerpresse.
+
+**Reformation:** Luther konnte Flugschriften, Predigten, Liedertexte und seine deutsche Bibel in großen Mengen verbreiten. Ohne den Buchdruck hätte sich der Protestantismus kaum so rasch durchgesetzt.
+#qe
+
+#q(4p) Erkläre den Zusammenhang zwischen Veränderungen in der Landwirtschaft, Bevölkerungswachstum und Industrialisierung.
+#a Fruchtwechsel statt Brache, Düngung, Tierzucht und bessere Geräte erhöhten die Erträge. Bessere Ernährung sowie Fortschritte in Medizin und Hygiene senkten die Kindersterblichkeit und erhöhten die Lebenserwartung. Die Bevölkerung wuchs. Dadurch gab es mehr Arbeitskräfte für die Fabriken und mehr Nachfrage nach Gütern, besonders nach Textilien.
+#qe
+
+#q(2p) Die Bevölkerung Englands stieg von 7,4 Millionen (1750) auf 20,8 Millionen (1850). Auf das Wievielfache wuchs sie? Runde auf eine Dezimalstelle.
+#input(2.8±0.05; 2,8)
+#explain 20,8 geteilt durch 7,4 ergibt rund 2,8. Frankreich wuchs im selben Zeitraum nur auf das 1,7-Fache.
+#qe
+
+#q(3p) Welche Aussagen entsprechen den Gedanken von Adam Smith?
+#mc
+[x] Der Markt reguliert sich selbst.
+[ ] Der Staat soll Preise und Löhne festlegen.
+[x] Wer sein eigenes wirtschaftliches Interesse verfolgt, nützt auch der Allgemeinheit.
+[x] Nur hergestellte Waren gelten als produktiv.
+[ ] Produktionsmittel sollen allen gemeinsam gehören.
+#qe
+
+#q(2p) Warum entstanden Aktiengesellschaften, und wie veränderten sie den Kreis der Investoren?
+#a Große Industrieanlagen erforderten mehr Kapital, als Einzelne aufbringen konnten. Daher wurde das Kapital vieler Geldgeber zusammengelegt. Nicht mehr nur der Adel konnte investieren, und die Banken gewannen an Macht.
+#qe
+
+#q(3p) Bringe die Folgen der Mechanisierung in der Textilindustrie in die richtige Reihenfolge.
+#order
+Spinnmaschinen erzeugen Garn in Massen
+Die Preise verfallen
+Löhne sinken, und Menschen werden arbeitslos
+Soziale Unruhen brechen aus
+Aufgebrachte Arbeiter zerstören Maschinen
+#qe
+
+#q(3p) Beschreibe anhand des Bildes, wie eine Dampfmaschine Wärme in eine Drehbewegung umwandelt.
+
+![Schema einer Dampfmaschine mit Kessel, Zylinder und Schwungrad](dampfmaschine.png)
+
+#a Das Feuer erhitzt Wasser im Kessel, bis Dampf entsteht. Der Dampf strömt in den Zylinder und bewegt den Kolben hin und her. Diese Bewegung wird über Stangen auf das Schwungrad übertragen und dort zur Drehbewegung.
+#qe
+
+#q(3p) Vergleiche Heimarbeit und Fabriksystem anhand von drei Merkmalen.
+#a **Ort:** zu Hause gegenüber zentral in der Fabrik.
+
+**Zeit:** weitgehend selbstbestimmt gegenüber streng geregelt.
+
+**Kontrolle:** gering gegenüber ständiger Aufsicht.
+
+Ebenfalls richtig ist der Antrieb: Muskelkraft gegenüber Maschinen.
+#qe
+
+#q(5p) "Die Eisenbahn war Folge und zugleich Motor der Industrialisierung." Begründe diese Aussage.
+#a **Folge:** Erst Dampfmaschine, Eisenproduktion und Kapital machten sie möglich.
+
+**Motor:** Der Bau steigerte die Nachfrage nach Eisen, Stahl, Kohle, Maschinen und Arbeitskräften, auch für Brücken, Bahndämme und Bahnhöfe. Rohstoffe, Fertigprodukte und Agrarprodukte ließen sich schneller und billiger transportieren, wodurch Waren billiger wurden. Auch Menschen wurden mobiler.
+#qe
+
+#q(1p) Richtig oder falsch?
+#tf(false) Auf der 1832 eröffneten Strecke Linz-Budweis fuhren von Beginn an Dampflokomotiven.
+#explain Sie war eine Pferdeeisenbahn. Dampfbetrieben war erst die Kaiser-Ferdinand-Nordbahn ab 1837.
+#qe
+
+#q(3p) Ordne jedem Land oder Gebiet das Merkmal seiner Industrialisierung zu.
+#match
+Österreich-Ungarn :: Mitte des 19. Jahrhunderts, Schwerpunkte in Böhmen und Mähren
+Sowjetunion :: gewaltsamer Umbau von 1928 bis 1932
+China :: "Großer Sprung nach vorn" Ende der 1950er-Jahre
+Tigerstaaten :: ab den 1960er-Jahren mit staatlicher Unterstützung
+:: Vorreiter im 18. Jahrhundert
+#qe
+
+#q(3p) Ordne den Personen ihre Leistung zu.
+#match
+Thomas Edison :: Glühlampe
+Carl Benz :: Patent für ein Auto mit Verbrennungsmotor
+Henry Ford :: Autoproduktion in großen Stückzahlen
+Nicolas Cugnot :: dreirädriger Dampfwagen für das Heer
+Blaise Pascal :: mechanische Addiermaschine
+:: Luftschiff
+#qe
+
+#q(4p) Technischer Fortschritt schafft Gewinner und Verlierer. Erläutere das am Beispiel des Automobils.
+#a **Gewinner:** Es entstanden Arbeitsplätze in Forschung, Produktion, Verkauf, Straßenbau und Tankstellen. Durch das Fließband konnten sich immer mehr Menschen ein Auto leisten.
+
+**Verlierer:** Die Fuhrwerksindustrie ging zugrunde, also Kutschenbauer, Pferdezüchter und Erzeuger von Tiernahrung. Auch die Umwelt wird stark belastet.
+#qe
+
+#q(2p) Wie veränderte sich die Nutzung von Erdöl vom 19. zum 20. Jahrhundert?
+#a Im 19. Jahrhundert wurde daraus fast nur Petroleum für Lampen hergestellt. Im 20. Jahrhundert wurde Erdöl zur Grundlage der chemischen Industrie und zum Treibstoff fast aller Verkehrsmittel.
+#qe
+
+#q(4p) Nenne je zwei Argumente für und gegen die Nutzung der Atomkraft und nimm begründet Stellung.
+#a **Dafür:** Strom für Millionen Menschen, geringe direkte Umweltbelastung im Normalbetrieb, Deckung des wachsenden Energiebedarfs.
+
+**Dagegen:** Gefahr schwerer Unfälle (Tschernobyl, Fukushima), ungelöste Entsorgung des radioaktiven Abfalls, militärische Nutzung und Terrorgefahr.
+
+Die Stellungnahme ist frei. Sie muss die Argumente abwägen und nachvollziehbar begründet sein.
+#qe
+
+#q(4p) Erkläre, was der Digital Divide bedeutet, und beurteile, ob die Digitale Revolution die Demokratie fördert.
+#a Der Digital Divide ist die Kluft zwischen entwickelten und weniger entwickelten Staaten beim Zugang zu Kommunikations- und Informationstechnologien.
+
+**Für eine Förderung** spricht der schnelle Austausch von Informationen, etwa über Social Media in der Arabischen Revolution 2011.
+
+**Dagegen** sprechen die Informationsflut und die Benachteiligung jener Menschen, die nicht mithalten können. Eine begründete Abwägung ist nötig.
+#qe
+
+#q(2p) Welche Folgen befürchten viele durch die Deindustrialisierung in Europa?
+#mc
+[x] Verlust von Arbeitsplätzen
+[x] Geringeres Wirtschaftswachstum
+[ ] Rückkehr zur Agrargesellschaft
+[x] Sinkende Wettbewerbsfähigkeit
+[ ] Schrumpfen des Dienstleistungssektors
+#explain Der Dienstleistungssektor gewinnt an Bedeutung, während die Industrie an Bedeutung verliert.
+#qe
+
+#q(3p) Manchester wuchs zwischen 1800 und 1850 von 95 000 auf 400 000 Einwohner, Sheffield von 45 000 auf 135 000. Vergleiche das Wachstum und nenne zwei Ursachen.
+#a Manchester wuchs auf mehr als das Vierfache, Sheffield auf das Dreifache. Ursachen sind die Landflucht, das allgemeine Bevölkerungswachstum, neue Arbeitsplätze in den Fabriken und die freie Wahl von Beruf und Wohnsitz durch die Bauernbefreiung (zwei davon).
+#qe
+
+#q(3p) Ordne die Klimaphasen ihrer Beschreibung zu.
+#match
+Eiszeiten :: Meeresspiegel um über 100 Meter tiefer
+ca. 900 bis 1300 :: milde Winter und gute Bedingungen für die Landwirtschaft
+ca. 1450 bis 1850 :: kühle Sommer, Missernten und Hungersnöte
+20. Jahrhundert :: spürbare Erwärmung bei steigendem CO₂-Gehalt
+#qe
+
+#q(5p) Beschreibe die beiden Diagramme. Entkräfte danach zwei typische Argumente von Klimaskeptikern.
+
+![Zwei Diagramme: CO₂-Konzentration in der Atmosphäre und globale mittlere Temperatur von 1860 bis 2000](co2-temperatur.png)
+
+#a **Beschreibung:** Die CO₂-Konzentration stieg von knapp 290 ppm (1860) auf rund 367 ppm (2000), besonders steil ab etwa 1960. Die Temperatur stieg mit Schwankungen von etwa 13,6 °C auf gut 14,4 °C.
+
+**Mögliche Gegenargumente (zwei genügen):**
+
+- Natürlicher Klimawandel existiert, erklärt aber nicht das heutige Tempo.
+- Vulkane stoßen weit weniger CO₂ aus als der Mensch, und Ozeane nehmen insgesamt CO₂ auf.
+- Die Treibhauswirkung von CO₂ ist physikalisch nachgewiesen.
+- Schwankungen der Erdumlaufbahn wirken über Zehntausende Jahre, also zu langsam.
+#qe
+
+#q(2p) Warum hatte der Ausbruch des Tambora 1815 weltweite Folgen?
+#a Der Vulkan schleuderte Schwefeldioxid bis in die Stratosphäre. Dadurch kühlte das Klima in den folgenden Jahren weltweit ab, laut Schulbuch um bis zu drei Grad.
+#qe
+
+#q(3p) "Der Mensch zerstört die Umwelt erst seit der Industrialisierung." Nimm mit Beispielen Stellung.
+#a Die Aussage ist falsch. Schon seit der Sesshaftwerdung in der Jungsteinzeit rodeten Menschen Wälder. Phönizier und Römer schlugen für den Schiffbau große Flächen kahl, ebenso Spanien zu Beginn der Neuzeit. Falsche Bewässerung führte zur Versalzung. Richtig ist, dass die Industrialisierung eine neue Dimension brachte, vor allem durch die massive Luftverschmutzung mit Kohle.
+#qe
+
+#q(2p) Welche Aussagen über das Tankerunglück der "Exxon Valdez" sind richtig?
+#mc
+[x] Es ereignete sich 1989 vor Alaska.
+[ ] Der Konzern zahlte die ursprüngliche Strafe sofort in voller Höhe.
+[x] Die regionale Fischerei kam zum Erliegen.
+[ ] Es führte zur Gründung des ersten Nationalparks.
+#explain Der Konzern bekämpfte die Strafe durch alle Instanzen und zahlte erst nach 20 Jahren einen viel kleineren Betrag. Der erste Nationalpark entstand schon 1872.
+#qe
+
+#q(3p) Erkläre den Unterschied zwischen Naturschutz und Umweltschutz und nenne zwei Ereignisse der 1970er-Jahre, die das Umdenken förderten.
+#a **Naturschutz** bewahrt Natur, Arten und Landschaften, etwa in Nationalparks. **Umweltschutz** will zusätzlich die Qualität von Wasser und Luft erhalten oder verbessern und saubere Energie einsetzen.
+
+**Ereignisse:** die Ölkrise 1973 und der Dioxin-Unfall von Seveso 1976.
+#qe
+
+#q(5p) Schildere den Konflikt um die Hainburger Au und erkläre, warum 1984 als Schlüsseljahr der österreichischen Umweltbewegung gilt.
+#a In den Donauauen sollte ein Wasserkraftwerk entstehen, die Rodung war bereits genehmigt. Im Dezember 1984 zogen Tausende in die Au, um sie zu verhindern. Nach einem umstrittenen Polizeieinsatz am 19. Dezember protestierten über 40 000 Menschen auf der Wiener Ringstraße. Bundeskanzler Fred Sinowatz ließ die Rodung stoppen. 1985 unterzeichneten über 350 000 Menschen das Konrad-Lorenz-Volksbegehren.
+
+Das Jahr gilt als Schlüsseljahr, weil gewaltfreier Widerstand der Bevölkerung eine politische Entscheidung umkehrte.
+#qe
+
+#q(2p) Ordne den Klimakonferenzen das Ergebnis zu.
+#match
+Paris 2015 :: Abkommen, das erstmals auch die USA und China unterzeichneten
+Baku 2024 :: Einigung auf höhere Klimafinanzierung
+:: Weltweiter Ausstieg aus der Atomkraft
+#qe
+
+#q(3p) Erkläre, warum die Löhne in den Fabriken trotz wachsender Produktion sanken.
+#hint Denke an Angebot und Nachfrage auf dem Arbeitsmarkt.
+#a Bevölkerungswachstum und Landflucht führten zu einem Überangebot an Arbeitskräften. Jeder war leicht ersetzbar und musste niedrige Löhne annehmen. Auch Frauen und Kinder arbeiteten in den Fabriken. Der Preisverfall und der Konkurrenzdruck zwischen den Unternehmen drückten die Löhne zusätzlich.
+#qe
+
+#q(3p) Beschreibe Wohnsituation, Ernährung und Freizeit einer typischen Arbeiterfamilie.
+#a **Wohnen:** enge, feuchte Ein- oder Zweizimmerwohnungen mit hohen Mieten.
+
+**Ernährung:** einseitig mit Kartoffeln, Brot und Hülsenfrüchten. Mehr als die Hälfte des Einkommens ging für Lebensmittel auf.
+
+**Freizeit:** kaum vorhanden, manche flüchteten in den Alkohol.
+#qe
+
+#q(5p) Beschreibe und deute die Karikatur aus dem Jahr 1905. Ein Teil ihres Titels lautet "Die Harmonie zwischen Kapital und Arbeit".
+
+![Karikatur: Ein Mann mit Zylinder und Peitsche reitet auf einem Tiger über am Boden liegende Menschen](aussperrungstiger.png)
+
+#a **Beschreibung:** Ein dicker Mann mit Zylinder, Pelzkragen und Peitsche reitet auf einem Tiger. Unter dem Tier liegt eine Masse von Menschen.
+
+**Deutung:** Der Mann verkörpert die Unternehmer, der Tiger ihr Kampfmittel, die Aussperrung. Die Menschen sind die Arbeiter.
+
+**Aussage:** Ein Einzelner beherrscht rücksichtslos die Masse. Der Titel ist ironisch, denn das Bild zeigt das Gegenteil von Harmonie.
+#qe
+
+#q(3p) Welche Forderungen stellten die Trade Unions?
+#mc
+[x] Recht auf Streik
+[x] Wahlrecht für alle Männer
+[ ] Wiedereinführung der Zünfte
+[x] Kürzere Arbeitszeit
+[ ] Verbot der Eisenbahn
+[x] Internationale Zusammenarbeit
+#qe
+
+#q(2p) Die Sozialdemokratische Arbeiterpartei in Österreich gründete 1888/89 der Arzt {{Victor Adler; Viktor Adler; Adler}}. Eines ihrer wichtigsten Ziele war ein Arbeitstag von {{acht; 8}} Stunden.
+#qe
+
+#q(5p) Erkläre, wie sich nach Marx die Geschichte entwickelt und warum der Kapitalismus untergeht. Verwende die Begriffe Mehrwert, Klassenkampf und Revolution.
+#a Geschichte ist für Marx ein **Klassenkampf** zwischen Besitzenden und Besitzlosen. Im Kapitalismus gehören den Kapitalisten die Produktionsmittel, die Proletarier haben nur ihre Arbeitskraft. Den **Mehrwert** behalten die Kapitalisten. Der Konkurrenzdruck senkt die Löhne, nur große Fabriken überleben, und es entstehen Monopole. Die Arbeiterschaft beseitigt den Kapitalismus durch eine **Revolution**. Auf die Diktatur des Proletariats folgt der Kommunismus, eine klassenlose Gesellschaft mit gemeinsamem Besitz.
+#qe
+
+#q(3p) Worin unterschieden sich die Vorstellungen der frühen Sozialisten vom Weg, den Marx vorschlug?
+#a Die frühen (utopischen) Sozialisten wollten genossenschaftliche Zusammenschlüsse, harmonische Zusammenarbeit und Gewinnteilung. Marx setzte dagegen auf den Umsturz durch eine internationale, kampfbereite Arbeiterschaft und auf die Abschaffung des Privateigentums an Produktionsmitteln.
+#qe
+
+#q(4p) Manche Unternehmer boten Werkswohnungen, Krankenkassen und Konsumläden an. Beurteile, ob sie aus Verantwortung oder aus Eigeninteresse handelten.
+#a **Verantwortung:** Einige waren sich ihrer Pflicht bewusst. Owen verbot in seinem Betrieb die Kinderarbeit, Harkort setzte sich für Bildung ein.
+
+**Eigeninteresse:** Sie wollten Streiks und Revolten verhindern. Bei Owen stieg die Produktivität, und Diebstähle gingen zurück. Werkswohnungen banden die Arbeiter an den Betrieb.
+
+Ein schlüssiges Urteil berücksichtigt beide Motive.
+#qe
+
+#q(3p) Ordne den Personen ihren Beitrag zur Lösung der sozialen Frage zu.
+#match
+Adolph Kolping :: Heim und Weiterbildung für Handwerksburschen
+Friedrich Wilhelm Raiffeisen :: Sparmöglichkeiten und leistbare Kredite für Bauern
+Alfred Krupp :: Wohnungen, Krankenhaus und Konsumladen für die Belegschaft
+:: Gründung der ersten Gewerkschaft in England
+#qe
+
+#q(2p) Warum wandten sich viele Arbeiter von der Kirche ab?
+#a Die Kirche nahm sich der sozialen Probleme erst spät an. Sie vertröstete auf das Jenseits und verlangte, das irdische Leid zu erdulden, statt die Lebensbedingungen zu verbessern.
+#qe
+
+#exame
