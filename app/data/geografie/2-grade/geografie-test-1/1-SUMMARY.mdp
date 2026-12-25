@@ -1,0 +1,470 @@
+#meta
+title: Geografie Test 1. Semester (3. Klasse)
+subject: Geografie
+topic: Wirtschaft
+description: Handel & Wirtschaft
+tags: Bedürfnisse, Güter, Marktmodell, Marktformen, Inflation, Standortfaktoren, BIP, Konjunktur
+author: Markus Harnusek
+language: de
+created: 2026-12-25
+updated: 2026-12-25
+exam: 2026-12-21
+difficulty: 1
+#metae
+
+# Geografie Test 1. Semester (3. Klasse)
+
+#toc(2-3)
+
+## Grundlagen des Wirtschaftens
+
+### Was ist Wirtschaft?
+
+#def[Ökonomie] Wirtschaft, von griechisch *oikos* (Haushalt) und *nomos* (Gesetz). Sie befasst sich mit den Gesetzmäßigkeiten des Wirtschaftens, also mit Produktion, Konsum, Tausch und Verteilung von Gütern und Dienstleistungen.
+
+Menschen wirtschaften, um ihre Bedürfnisse und Wünsche zu befriedigen. Die Art des Wirtschaftens hat sich im Lauf der Geschichte immer wieder verändert:
+
+| Form | Kennzeichen |
+| --- | --- |
+| Subsistenzwirtschaft | Produktion nur für den Eigenbedarf |
+| Tauschhandel | Ware gegen Ware, ohne Geld |
+| Geldwirtschaft | Geld dient als Tauschmittel |
+| Marktwirtschaft | Angebot und Nachfrage steuern Preise und Produktion |
+| Planwirtschaft | Der Staat plant Produktion und Verteilung |
+| Nachhaltiges Wirtschaften | Ressourcen werden so genutzt, dass sie auch künftigen Generationen bleiben |
+
+### Knappheit
+
+Gemessen an der Vielzahl menschlicher Bedürfnisse sind Güter und Dienstleistungen oft nur begrenzt verfügbar, etwa bei Rohstoffverknappung oder in Wirtschaftskrisen. Diese **Knappheit** zwingt zu ökonomischem Handeln.
+
+### Ökonomisches Prinzip
+
+Das ökonomische Prinzip beschreibt das Verhältnis zwischen eingesetzten Mitteln (Ressourcen, Input) und erzieltem Erfolg (Output).
+
+#vs[Minimalprinzip][Maximalprinzip]
+Vorgegeben :: das Ziel (Output) :: die Mittel (Input)
+Gesucht :: möglichst geringer Mitteleinsatz :: möglichst hoher Output
+Beispiel :: ein bestimmtes Handy möglichst billig kaufen :: mit 50 Euro möglichst viele Lebensmittel kaufen
+#vse
+
+#mistake Mit möglichst wenig Mitteln möglichst viel erreichen. :: Eine der beiden Größen muss immer fix vorgegeben sein.
+
+### Produktionsfaktoren
+
+#def[Produktionsfaktoren] Mittel, die zur Herstellung von Gütern und Dienstleistungen nötig sind.
+
+| Faktor | Inhalt |
+| --- | --- |
+| Arbeit | Arbeitsleistung der Menschen |
+| Kapital | Geldkapital (Eigenkapital und Fremdkapital) und Sachkapital, z. B. Maschinen und Gebäude |
+| Wissen | Ausbildung, Erfahrung, Kreativität |
+| Natürliche Ressourcen | Bodenschätze, Früchte, Gemüse, Boden als Baugrund und Anbaufläche |
+
+**Eigenkapital** (EK) gehört dem Unternehmen oder seinen Eigentümern. **Fremdkapital** (FK) ist geliehen, etwa als Bankkredit, und muss zurückgezahlt werden.
+
+## Bedürfnisse und Werbung
+
+### Bedürfnispyramide nach Maslow
+
+Die Pyramide ordnet Bedürfnisse nach ihrer Dringlichkeit. Die dringendsten bilden die Basis. Vereinfacht gilt: Erst wenn eine Stufe weitgehend erfüllt ist, wird die nächste wichtig.
+
+![Bedürfnispyramide nach Maslow mit fünf Stufen von den Grundbedürfnissen bis zur Selbstverwirklichung](beduerfnispyramide-maslow.png)
+
+| Stufe (von unten) | Beispiele |
+| --- | --- |
+| 1. Grundbedürfnisse | Essen, Trinken, Wohnen, Schlafen, Kleidung, Sex |
+| 2. Sicherheitsbedürfnisse | Gesundheit, Arbeitsplatz, Pension |
+| 3. Soziale Bedürfnisse | Freundschaft, Liebe, Kommunikation |
+| 4. Anerkennung | Prestige, Ruf, Wertschätzung |
+| 5. Selbstverwirklichung | Hobby, Karriere, Individualismus |
+
+**Kritik:**
+
+- Das Modell vereinfacht komplexe psychologische und soziale Zusammenhänge stark.
+- Die Einteilung gilt nicht für alle Kulturräume.
+- Auch in westlichen Wohlstandsgesellschaften passt sie nicht auf alle Menschen.
+
+**Nutzen:** Das Modell ist einfach und anschaulich. Die Wirtschaft verwendet es daher trotzdem, z. B. um die Bedürfnisse von Mitarbeitenden zu ermitteln oder die Kundschaft grob einzuschätzen.
+
+### Werbung
+
+Jugendliche haben ein eigenes Konsum- und Kaufverhalten, und vielen wird ein starkes Markenbewusstsein nachgesagt. Werbung und Marktforschung behandeln sie als eigenständige Zielgruppe. Ihr Anteil am Konsum wird immer wichtiger.
+
+**Ziele der Werbung:**
+
+- den Absatz sichern und fördern
+- auf Produkte und Dienstleistungen aufmerksam machen
+- Bedürfnisse wecken
+- Produkte mit positiven Emotionen besetzen
+- eine schöne, heile Welt zeigen
+- das Unterbewusste der Menschen nutzen
+- das Produkt mit einem positiven Lebensgefühl verbinden
+
+## Güter
+
+### Güterarten
+
+| Merkmal | Art 1 | Art 2 |
+| --- | --- | --- |
+| Verfügbarkeit | Freie Güter: ausreichend vorhanden, z. B. Luft | Knappe Güter: begrenzt, haben einen Preis |
+| Nutzungsdauer | Gebrauchsgüter: mehrfach nutzbar, z. B. Fahrrad | Investitionsgüter: langfristig in der Produktion eingesetzt, z. B. Maschine |
+| Verwendung | Konsumgüter: für den privaten Ge- und Verbrauch | Produktionsgüter: zur Herstellung anderer Güter |
+| Nachfrageverhalten | Substitutionsgüter: austauschbar, z. B. Butter und Margarine | Komplementärgüter: ergänzen einander und werden gemeinsam nachgefragt, z. B. Drucker und Tinte |
+| Wohlfahrtseffekt | Öffentliche Güter: vom Staat bereitgestellt, z. B. Bildung | Private Güter: von Einzelnen gekauft und genutzt |
+| Gegenständlichkeit | Materielle Güter: greifbar, z. B. Auto | Immaterielle Güter: nicht greifbar, z. B. Dienstleistung oder Patent |
+
+Bei der Nutzungsdauer ist auch das Gegensatzpaar **Gebrauchsgüter** (mehrfach nutzbar) und **Verbrauchsgüter** (nach einmaliger Nutzung verbraucht, z. B. Lebensmittel) üblich.
+
+### Rivalität und Ausschließbarkeit
+
+Güter lassen sich auch mit zwei Fragen einteilen:
+
+- **Rivalität:** Beeinträchtigt die Nutzung durch eine Person die Nutzung durch andere?
+- **Ausschluss:** Kann man jemanden von der Nutzung ausschließen, z. B. weil er nicht bezahlt?
+
+| - | Rivalität | Keine Rivalität |
+| --- | --- | --- |
+| **Ausschluss möglich** | **Individualgüter:** Kleider, Lebensmittel | **Clubgüter:** öffentliche Verkehrsmittel, Kabelfernsehen |
+| **Kein Ausschluss möglich** | **Allmendegüter:** Fischbestand im Meer | **Öffentliche Güter:** Feuerwerk, Landesverteidigung |
+
+Öffentliche Verkehrsmittel sind nur Clubgüter, solange genug Platz ist. Sind sie überfüllt, entsteht Rivalität.
+
+#wh Zwei Bedeutungen von "öffentliches Gut"
+#wb Das Schulbuch nennt Bildung ein öffentliches Gut, weil der Staat sie bereitstellt. Nach dem strengeren Schema oben zählt nur, dass weder Rivalität noch Ausschluss besteht. Von einer Schule könnte man Personen ausschließen.
+
+## Der Markt
+
+### Begriff und Teilnehmende
+
+#def[Markt] Treffpunkt von Angebot und Nachfrage, z. B. Wochenmarkt, Arbeitsmarkt, Immobilienmarkt oder Online-Plattform.
+
+- **Nachfrage** entspricht dem Kaufen oder Konsum.
+- **Angebot** entspricht Produktion, Herstellung und Verkauf.
+
+Im Kern geht es um den Tausch von Gütern und Dienstleistungen, heute mithilfe von Geld. Auch Geld selbst wird gehandelt. So entsteht zwischen Währungen ein **Wechselkurs**, der sich nach Angebot und Nachfrage ständig ändert.
+
+Am Markt nehmen alle teil, die kaufen, verkaufen, herstellen, verbrauchen, spekulieren, vermitteln oder arbeiten. Dazu gehören auch der Staat, große Unternehmen, Personen mit unbezahlter Hausarbeit und Menschen, die ohne offizielle Anmeldung arbeiten.
+
+### Vom Oikos zum virtuellen Markt
+
+#timeline
+Antike :: Der Oikos, der Wirtschaftshof, ist das Zentrum der griechischen Hausgemeinschaft
+Mittelalter :: Bäuerinnen und Bauern produzieren für sich und ihre Lehensherren
+Spätmittelalter und frühe Neuzeit :: Mit den Städten entstehen wichtige Handels- und Marktplätze
+Industrielle Revolution :: Massenproduktion für weltweite Märkte
+1920er-Jahre :: In den USA entsteht die moderne Konsumgesellschaft
+Heute :: Ein Teil des Konsums läuft über virtuelle Märkte
+#timelinee
+
+### Angebot und Nachfrage im Marktmodell
+
+![Preis-Mengen-Diagramm mit fallender Nachfragekurve, steigender Angebotskurve und Gleichgewichtspreis](angebot-nachfrage-modell.png)
+
+#vs[Nachfragekurve][Angebotskurve]
+Verlauf :: von links oben nach rechts unten :: von links unten nach rechts oben
+Interesse :: möglichst wenig zahlen :: möglichst teuer verkaufen (Gewinnmaximierung)
+Regel :: je höher der Preis, desto geringer die Nachfrage :: je höher der Preis, desto größer das Angebot
+#vse
+
+**Ausnahmen bei der Nachfrage** sind Produkte des täglichen Bedarfs und Luxusgüter. Grundnahrungsmittel braucht man auch bei höheren Preisen. Bei Luxusgütern kann ein hoher Preis den Reiz sogar steigern.
+
+#def[Gleichgewichtspreis] Preis, bei dem die angebotene und die nachgefragte Menge gleich groß sind.
+
+- **Angebotsüberhang:** Das Angebot ist größer als die Nachfrage. Der Preis fällt.
+- **Nachfrageüberhang:** Die Nachfrage ist größer als das Angebot. Der Preis steigt.
+
+| Fall | Preis | Angebot | Nachfrage | Markt | Wirkung auf den Preis |
+| --- | --- | --- | --- | --- | --- |
+| A | 40 | 450 | 90 | starker Überschuss | fällt stark |
+| B | 25 | 300 | 190 | Überschuss | fällt |
+| C | 20 | 250 | 250 | Gleichgewicht | stabil |
+| D | 15 | 110 | 310 | Mangel | steigt |
+| E | 11 | 10 | 360 | starker Mangel | steigt stark |
+
+In Fall B beträgt der Überhang 300 - 190 = 110 Stück. Im Diagramm entspricht der Überhang dem waagrechten Abstand der beiden Kurven: oberhalb des Gleichgewichts als Angebotsüberhang, unterhalb als Nachfrageüberhang.
+
+#key Der Preis bewegt sich bei jedem Ungleichgewicht in Richtung des Gleichgewichtspreises. Daher heißt es "Angebot und Nachfrage bestimmen den Preis".
+
+## Preisbildung
+
+### Was den Preis beeinflusst
+
+Der Preis ist kein starrer Betrag. Neben Angebot und Nachfrage wirken weitere Faktoren, darunter die Inflation und die Marktform. Ein einziger Anbieter kann seine Stellung ausnutzen und den Preis bestimmen.
+
+Bei hohem Angebot und sehr niedrigen Preisen geraten Unternehmen unter Kostendruck. Manche verlagern die Produktion aus Hochlohnländern wie Österreich in sogenannte Billiglohnländer wie China, Bangladesch oder Indien.
+
+**Folgen:**
+
+- In Österreich gehen Arbeitsplätze verloren.
+- Die Arbeitskräfte vor Ort verdienen nur einen Bruchteil des österreichischen Mindestlohns.
+- Arbeitsbedingungen sind oft schlechter und Umweltschutzstandards mangelhaft.
+
+Mindestlöhne sind in Österreich überwiegend in Kollektivverträgen festgelegt, nicht in einem allgemeinen Mindestlohngesetz.
+
+### Inflation
+
+#def[Inflation] Durchschnittlicher Anstieg der Preise über einen längeren Zeitraum. Das Geld verliert an Wert, die Kaufkraft sinkt.
+
+| Art | Ursache | Wirkung |
+| --- | --- | --- |
+| Nachfrageinflation | Die Nachfrage nach Gütern oder Dienstleistungen steigt | Preise steigen |
+| Angebotsinflation | Waren oder Dienstleistungen sind knapp, z. B. nach einem Ernteausfall | Preise steigen |
+| Geldmengeninflation | Mehr Geld wird gedruckt | Geld verliert an Wert |
+| Importierte Inflation | Schlechte Wechselkurse verteuern Importe | Preise steigen |
+
+### Börse und Spekulation
+
+#def[Kurs] Preis für Wertpapiere, Rohstoffe wie Erdöl oder Gold und landwirtschaftliche Produkte wie Soja oder Mais an der Börse.
+
+Kurse ergeben sich aus Angebot und Nachfrage. Weil die Marktteilnehmenden unterschiedliche Erwartungen haben, können Kurse stark schwanken.
+
+Beim **Spekulationshandel** geht es nicht um die tatsächliche Lieferung einer Ware, sondern um den Gewinn aus dem Unterschied zwischen billigem Einkaufspreis und teurem Verkaufspreis.
+
+### Aktienindex
+
+#def[Aktienindex] Kennzahl, die den durchschnittlichen Wert der Kurse eines Marktes abbildet. Sie fasst mehrere Aktien einer Branche oder Region zusammen und zeigt, in welche Richtung sich der Markt bewegt.
+
+Mit Indizes lässt sich die wirtschaftliche Entwicklung von Branchen, Ländern und Regionen übersichtlich darstellen und vergleichen.
+
+| Raum | Wichtige Indizes |
+| --- | --- |
+| Europa | Dow Jones Euro Stoxx, Dow Jones Stoxx, FTSE 100 (Vereinigtes Königreich), CAC 40 (Frankreich), ATX (Österreich), SMI (Schweiz) |
+| Deutschland | DAX, MDAX, SDAX, CDAX, früher auch NEMAX 50 |
+| USA | Dow Jones Industrial Average, S&P 500, Nasdaq |
+| Lateinamerika | Latibex |
+| Asien | Nikkei 225 (Japan), Hang Seng (Hongkong) |
+
+## Marktformen und Wettbewerb
+
+### Polypol, Oligopol und Monopol
+
+Die Anzahl der Anbietenden und Nachfragenden bestimmt die Marktform. Es gibt drei idealtypische Modelle:
+
+| Marktform | Anbietende | Einfluss auf den Preis | Beispiel |
+| --- | --- | --- | --- |
+| Polypol | viele, bei vielen Nachfragenden | Einzelne haben keinen Einfluss, es herrscht vollständiger Wettbewerb | annähernd ein Wochenmarkt |
+| Oligopol | wenige, bei vielen Nachfragenden | Die wenigen Anbieter beeinflussen und dominieren den Markt | Medien- und Lebensmittelmarkt in Österreich |
+| Monopol | ein einziger | Der Anbieter kann den Preis stark beeinflussen | annähernd Microsoft und Google |
+
+- Beim **Polypol** nimmt man an, dass alle vollständig über den Markt informiert sind. Solche vollkommenen Märkte gibt es in der Praxis kaum.
+- Beim **Angebotsmonopol** gibt es nur einen Anbieter, beim **Nachfragemonopol** nur einen Nachfragenden.
+- Das **Oligopol** hat in den letzten Jahrzehnten stark zugenommen.
+
+### Kartelle
+
+#def[Kartell] Absprache zwischen Anbietern über Preise (Preiskartell), Produktionsmengen (Mengenkartell) oder die Aufteilung der Absatzgebiete (Gebietskartell).
+
+Kartelle sind stark reglementiert, weil sie den Wettbewerb zum Nachteil der Konsumentinnen und Konsumenten verzerren können.
+
+**Beispiel OPEC** (Organization of Petroleum Exporting Countries): Dieses internationale Kartell legt die Fördermenge von Erdöl fest und beeinflusst so den Preis. Weniger Förderung bedeutet weniger Angebot und damit höhere Preise.
+
+- Laut Schulbuch hat sie 14 Mitgliedsstaaten. Die Zahl ändert sich durch Ein- und Austritte.
+- Führend sind Länder des Nahen und Mittleren Ostens.
+- Die Mitglieder fördern laut Schulbuch etwa 40 % des Erdöls und besitzen etwa 80 % der Reserven weltweit.
+- Der Hauptsitz ist seit 1965 in Wien.
+
+### Wettbewerb und Homo oeconomicus
+
+#def[Homo oeconomicus] Modell des rational handelnden Menschen, der alle Entscheidungen so trifft, dass er seinen Gewinn oder Nutzen maximiert.
+
+Unternehmen wollen ihren Gewinn vergrößern, Privatpersonen ihren Nutzen. Konkurrenz ist daher ein Grundprinzip des Marktmodells. Wer beim Preis nicht mithalten kann, scheidet aus:
+
+#flow
+Preis nicht konkurrenzfähig -> Einkünfte fehlen
+Einkünfte fehlen -> Überschuldung oder Zahlungsunfähigkeit
+Überschuldung oder Zahlungsunfähigkeit -> Insolvenzverfahren
+#flowe
+
+- **Überschuldung:** Die Schulden sind höher als das Eigentum.
+- **Zahlungsunfähigkeit:** Laufende Rechnungen können nicht mehr bezahlt werden.
+- **Insolvenzverfahren:** Geregeltes Verfahren, um die Schulden bestmöglich zu begleichen. Es kann zur Sanierung oder zur Schließung des Unternehmens führen.
+
+Befürworter sehen im Wettbewerb eine wesentliche Innovationskraft. **Innovationen** sind Neuerungen am Markt. Neue Güter und Dienstleistungen bringen Gewinne und damit Einkünfte für die Beschäftigten.
+
+## Marktversagen
+
+### Negative externe Effekte
+
+Der Markt ist eine erfolgreiche Organisationsform für den Austausch von Gütern und Dienstleistungen. In einigen Bereichen kommt es jedoch zu **Marktversagen**.
+
+#def[Negative externe Effekte] Kosten einer wirtschaftlichen Aktivität, die nicht die Verursachenden tragen, sondern Dritte, also die Gesellschaft oder die Umwelt.
+
+**Beispiel:** Wer mit dem Auto fährt, zahlt nicht direkt für die Luftreinhaltung oder die Straßensanierung. In die Preise einiger Güter fließen also nicht die tatsächlichen Kosten ein. Sie sind zu billig und werden zu viel genutzt.
+
+### Tragik der Allmende
+
+#def[Tragik der Allmende] Übermäßige Nutzung einer begrenzten Ressource, die allen gemeinschaftlich zur Verfügung steht.
+
+**Fischerbeispiel:** Niemand kann vom Fischfang im Meer ausgeschlossen werden, aber jeder gefangene Fisch fehlt den anderen.
+
+#flow
+Jeder fängt möglichst viel -> Gewinn für den Einzelnen, Schaden für alle
+Gewinn für den Einzelnen, Schaden für alle -> Bestand schrumpft
+Bestand schrumpft -> Am Ende verlieren alle
+#flowe
+
+Verzichtet nur ein Fischer, fangen die anderen seinen Anteil. Für den Einzelnen lohnt sich Zurückhaltung daher nicht. Gemeinsame Regeln wie Fangquoten können das Problem lösen.
+
+## Standortfaktoren
+
+### Harte und weiche Faktoren
+
+#def[Standortfaktoren] Eigenschaften eines Ortes, die für die Standortwahl eines Unternehmens wichtig sind.
+
+#vs[Harte Faktoren][Weiche Faktoren]
+Merkmal :: exakt messbar, in Zahlen ausdrückbar :: subjektiv, schwer messbar
+Beispiele :: Verkehrsanbindung, Infrastruktur, Arbeitsmarkt, Grundstück (Größe, Erweiterbarkeit), Steuern, Subventionen, Rohstoffnähe, Absatzmarkt :: Unternehmensfreundlichkeit, Bildung, Lebensqualität der Mitarbeitenden, Image, Umweltschutzbedingungen
+#vse
+
+Die Zuordnung ist nicht immer eindeutig. Konkrete Umweltauflagen verursachen z. B. messbare Kosten und können daher auch als harter Faktor gelten.
+
+### Footloose Industry
+
+#def[Footloose Industry] Industrie, die kaum an bestimmte Standortfaktoren gebunden ist und ihren Standort daher leicht wechseln kann.
+
+Solche Betriebe, z. B. in der Softwareentwicklung, brauchen keine Nähe zu Rohstoffen. Das begünstigt **Outsourcing**, also die Auslagerung von Aufgaben an andere Unternehmen, oft in Länder mit niedrigeren Kosten.
+
+## Bruttoinlandsprodukt
+
+### BIP und verwandte Größen
+
+#def[Bruttoinlandsprodukt (BIP)] Summe aller Waren und Dienstleistungen, die innerhalb eines Jahres in einer Volkswirtschaft erwirtschaftet werden.
+
+Neben dem BIP beschreiben Inflation, Arbeitslosigkeit und Exportquote eine Volkswirtschaft. Für internationale Vergleiche gibt man das BIP **pro Kopf** an.
+
+- **Nominelles BIP:** zu laufenden, also aktuellen Preisen berechnet.
+- **Reales BIP:** zu den Preisen eines Basisjahres berechnet. Preissteigerungen sind herausgerechnet.
+- **Bruttonationalprodukt (BNP):** zählt die Leistung der Inländer, also der Personen mit Wohnsitz im Inland. Ihre Leistung im Ausland kommt zum BIP hinzu, die Leistung ausländischer Beschäftigter im Inland fällt weg.
+
+Der Unterschied zwischen nominellem und realem BIP zeigt die Höhe der Inflation und gibt Auskunft über die Kaufkraft.
+
+**Beispiel:** Das nominelle BIP wächst um 5 %, die Preise steigen um 3 %. Real wächst die Wirtschaft nur um rund 2 %.
+
+### BIP pro Kopf im Vergleich
+
+| Staat | BIP pro Kopf 2023 in US-Dollar |
+| --- | --- |
+| Burundi | 327 |
+| Afghanistan | 411 |
+| Südsudan | 478 |
+| Peru | 7 913 |
+| China | 12 597 |
+| Deutschland | 54 565 |
+| Österreich | 56 856 |
+| Schweiz | 101 510 |
+| Irland | 103 466 |
+| Luxemburg | 129 810 |
+
+Daten nach IWF 2024. Luxemburg mit rund 669 000 Einwohnern hat seit Jahren das höchste BIP pro Kopf. Laut Schulbuch trägt der Finanzdienstleistungssektor mehr als die Hälfte dazu bei.
+
+### Kritik am BIP
+
+- Hausarbeit, Schwarzarbeit und Subsistenzwirtschaft sind nicht enthalten.
+- Weder der absolute Wert noch der Wert pro Kopf zeigt, wie das BIP **verteilt** ist.
+- Den tatsächlichen Wohlstand misst es daher schlecht, vor allem in Ländern des Globalen Südens.
+
+### Alternativen zum BIP
+
+| Kennzahl | Was sie misst |
+| --- | --- |
+| Human Development Index (HDI) | Grad menschlicher Entwicklung: neben der Wirtschaftsleistung auch Lebenserwartung, Alphabetisierungsrate u. a. |
+| GINI-Koeffizient (GINI-Index) | Ungleichverteilung von Einkommen und Wohlstand: 0 ist vollkommene Gleichverteilung, 1 vollkommene Ungleichverteilung |
+| Bruttonationalglück | Lebensqualität und Glück, auch mit humanistischen, psychologischen, kulturellen und spirituellen Elementen, erstmals in Bhutan erhoben |
+
+Der heutige HDI misst Bildung über die Schuljahre statt über die Alphabetisierungsrate.
+
+## Wachstum in der Diskussion
+
+### Argumente gegen und für Wachstum
+
+Die Kritik am scheinbar uneingeschränkten Wachstum begann in den 1970er-Jahren. Der Bericht des **Club of Rome** (1972) wies erstmals auf die Begrenztheit globaler Ressourcen hin. Auch Organisationen wie "Greenpeace" und "Die Letzte Generation" kritisieren das Wachstumsstreben.
+
+| Gegen Wachstum | Für Wachstum |
+| --- | --- |
+| Umweltzerstörung entzieht künftigem Wirtschaften die Basis | Wachstum schafft Arbeitsplätze |
+| Rohstoffknappheit, Energiekrise und Klimawandel zeigen die Grenzen | Umverteilung erhält den sozialen Frieden |
+| Eine Abkehr vom Streben nach immer mehr ist nötig | Wachstum ist für den Schuldenabbau notwendig |
+
+Befürwortende sehen Wachstum als Lösung von Problemen, Kritisierende als deren Ursache.
+
+## Konjunktur
+
+### Konjunkturzyklus
+
+#def[Konjunktur] Ständiges Auf und Ab der wirtschaftlichen Entwicklung einer Volkswirtschaft. Sie dient zur Einschätzung und Prognose der Gesamtwirtschaft.
+
+![Konjunkturzyklus als Welle mit Expansion, Hochkonjunktur, Rezession und Depression](konjunkturzyklus.png)
+
+| Phase | Merkmale |
+| --- | --- |
+| 1. Expansion (Aufschwung) | Wirtschaft wächst, Einkommen steigen, neue Arbeitsplätze und Branchen entstehen |
+| 2. Hochkonjunktur (Boom) | Größtes Wachstum, danach Sättigung des Marktes |
+| 3. Rezession (Abschwung) | Nachfrage und Produktion gehen zurück, Einkommen sinken, Arbeitslosigkeit steigt |
+| 4. Depression | Tiefststand mit Betriebsschließungen und Massenarbeitslosigkeit, danach langsame Erholung |
+
+Die Regierung versucht vor allem in der Rezession, die Schwankungen mit wirtschaftspolitischen Maßnahmen auszugleichen. Der langfristige Trend soll positiv bleiben.
+
+**Beispiel Spanien:** Nach einem beispiellosen Bauboom geriet das Land 2008 in eine Krise. Hunderttausende Neubauten standen leer.
+
+### Ursachen von Schwankungen
+
+Der Konjunkturverlauf ist schwer vorherzusagen, denn die Ursachen sind vielfältig.
+
+- **Saisonale Schwankungen** sind kurz und betreffen einzelne Branchen, z. B. Bauwirtschaft oder Tourismus.
+- **Konjunkturelle Schwankungen** sind umfassender, sowohl bei den Branchen als auch beim Zeitraum.
+
+**Erklärungsansätze:**
+
+- Innovationen und neue Technologien (Kondratjew, Schumpeter)
+- Überproduktion
+- mangelnde Nachfrage
+- externe Schocks, z. B. Missernten
+- geldpolitische Maßnahmen, z. B. die Höhe der Kreditzinsen
+- psychologische Aspekte, z. B. Vertrauen in die Wirtschaft
+
+### Kondratjew und die Langen Wellen
+
+Nikolai Kondratjew (1892 bis 1938) begründete ein Modell, in dem neue Technologien zu **langen Konjunkturzyklen von 40 bis 50 Jahren** führen. Dieses Konzept der **Langen Wellen** erklärt die langfristige Entwicklung von Industriegesellschaften gut.
+
+#timeline
+1780 bis 1830 :: Frühmechanisierung, Dampfmaschine, Textilindustrie
+1830 bis 1880 :: Eisenbahn, Telegrafie
+1880 bis 1930 :: Elektrifizierung
+1930 bis 1970 :: Automobil, Massenproduktion
+1970 bis 2010 :: Informations- und Kommunikationstechnologie
+2010 bis heute :: erneuerbare Energien, Cloud Computing, künstliche Intelligenz
+#timelinee
+
+### Schumpeter und die Innovation
+
+Für Joseph Schumpeter (1883 bis 1950) sind **Innovationen die Motoren der Wirtschaftsentwicklung**. Der Wettbewerb löst einen ständigen Prozess aus, in dem Produktionsweisen und Erzeugnisse verbessert und erneuert werden. Die Unternehmen treiben den technischen und wirtschaftlichen Fortschritt also selbst voran.
+
+## Staat und Wirtschaft
+
+### Regulation
+
+Wirtschaft ist widersprüchlich und von Interessen geleitet: Arbeit gegen Kapital, Produktion gegen Konsum, Arm gegen Reich. Werden diese Widersprüche zu groß, gerät das System in eine Krise oder bricht zusammen. Der Staat greift ein, um es zu stabilisieren und auf Wachstumskurs zu halten.
+
+| Bereich | Mittel |
+| --- | --- |
+| Arbeitskraft | Lohnverhältnis, Arbeitsrecht und Arbeitsverträge |
+| Geld | Geldmenge und Zinspolitik der Nationalbanken |
+| Wettbewerb | Gesetze, Steuern, Vorschriften und Förderungen |
+| Ökologie | z. B. Umweltvorschriften |
+
+Im Euroraum, also auch in Österreich, bestimmt das Eurosystem unter Leitung der Europäischen Zentralbank die Geldpolitik. Die Nationalbanken wirken daran mit.
+
+### Fordismus und Postfordismus
+
+#vs[Fordismus][Postfordismus]
+Zeit :: Nachkriegszeit :: danach, etwa ab den 1970er-Jahren
+Kennzeichen :: Massenproduktion und Massenkonsum stabilisieren die Wirtschaft :: Liberalisierung, Abbau von Vorschriften für Finanz- und Kapitalmärkte, Privatisierung
+Arbeit :: gut abgesicherte Arbeitsverhältnisse, starke Gewerkschaften :: liberalisierte Arbeitsverhältnisse
+Machtverhältnis :: Politik dominiert die Ökonomie :: Ökonomie dominiert die Politik
+#vse
+
+Im Postfordismus prägt der **Neoliberalismus** die Wirtschaftspolitik. Er fordert möglichst freie Märkte und wenig staatliche Eingriffe.
+
+## Prüfung
+
+[Teste dein Wissen]([[Geografie Test 1. Semester (3. Klasse)]])

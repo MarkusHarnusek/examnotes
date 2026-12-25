@@ -1,0 +1,415 @@
+#meta
+title: Geografie Test 1. Semester (3. Klasse)
+subject: Geografie
+topic: Wirtschaft
+description: Handel & Wirtschaft
+tags: Bedürfnisse, Güter, Marktmodell, Marktformen, Inflation, Standortfaktoren, BIP, Konjunktur
+author: Markus Harnusek
+language: de
+created: 2026-12-25
+updated: 2026-12-25
+exam: 2026-12-21
+difficulty: 1
+#metae
+
+# Geografie Test 1. Semester (3. Klasse)
+
+## Wichtige Begriffe
+
+#cards[Wichtige Begriffe]
+#card Ökonomie :: Wirtschaft, also Produktion, Konsum, Tausch und Verteilung von Gütern und Dienstleistungen.
+#card Subsistenzwirtschaft :: Produktion nur für den Eigenbedarf.
+#card Minimalprinzip :: Ein vorgegebenes Ziel mit möglichst geringem Mitteleinsatz erreichen.
+#card Maximalprinzip :: Mit vorgegebenen Mitteln einen möglichst hohen Output erreichen.
+#card Produktionsfaktoren :: Arbeit, Kapital, Wissen und natürliche Ressourcen.
+#card Substitutionsgüter :: Austauschbare Güter, z. B. Butter und Margarine.
+#card Komplementärgüter :: Güter, die einander ergänzen und gemeinsam nachgefragt werden.
+#card Allmendegüter :: Güter mit Rivalität, von denen niemand ausgeschlossen werden kann, z. B. Fischbestand im Meer.
+#card Clubgüter :: Güter ohne Rivalität, von denen man andere ausschließen kann, z. B. Kabelfernsehen.
+#card Markt :: Treffpunkt von Angebot und Nachfrage.
+#card Gleichgewichtspreis :: Preis, bei dem angebotene und nachgefragte Menge gleich groß sind.
+#card Angebotsüberhang :: Das Angebot ist größer als die Nachfrage, der Preis fällt.
+#card Nachfrageüberhang :: Die Nachfrage ist größer als das Angebot, der Preis steigt.
+#card Inflation :: Durchschnittlicher Preisanstieg über längere Zeit, das Geld verliert an Wert.
+#card Aktienindex :: Kennzahl für den durchschnittlichen Wert der Kurse eines Marktes.
+#card Polypol :: Viele Anbietende und viele Nachfragende, niemand beeinflusst allein den Preis.
+#card Oligopol :: Wenige Anbietende stehen vielen Nachfragenden gegenüber.
+#card Monopol :: Es gibt nur einen Anbieter oder nur einen Nachfragenden.
+#card Kartell :: Absprache zwischen Anbietern über Preise, Mengen oder Absatzgebiete.
+#card Homo oeconomicus :: Modell des rational handelnden Menschen, der Gewinn oder Nutzen maximiert.
+#card Negative externe Effekte :: Kosten einer Aktivität, die Dritte tragen, also Gesellschaft oder Umwelt.
+#card Standortfaktoren :: Eigenschaften eines Ortes, die für die Standortwahl von Unternehmen wichtig sind.
+#card BIP :: Summe aller Waren und Dienstleistungen, die in einem Jahr in einer Volkswirtschaft erwirtschaftet werden.
+#card GINI-Koeffizient :: Maß für die Ungleichverteilung von Einkommen und Wohlstand, von 0 (gleich) bis 1 (ungleich).
+#card HDI :: Index für den Grad menschlicher Entwicklung, mit Wirtschaftsleistung, Lebenserwartung und Bildung.
+#card Konjunktur :: Ständiges Auf und Ab der wirtschaftlichen Entwicklung.
+#card Lange Wellen :: Konjunkturzyklen von 40 bis 50 Jahren, ausgelöst durch neue Technologien (Kondratjew).
+#cardse
+
+## Kurzüberblick
+
+#exam[Kurzüberblick](pass 50%)
+
+#q(2p) Ordne die Bedürfnisse nach Maslow, beginnend mit der untersten Stufe.
+#order
+Grundbedürfnisse
+Sicherheitsbedürfnisse
+Soziale Bedürfnisse
+Anerkennung
+Selbstverwirklichung
+#qe
+
+#q(1p) Was passiert im Marktmodell, wenn die Nachfrage größer ist als das Angebot?
+#mc
+[x] Der Preis steigt.
+[ ] Der Preis fällt.
+[ ] Der Preis bleibt stabil.
+[ ] Das Angebot verschwindet vom Markt.
+#explain Die Ware ist knapp. Die Anbietenden können mehr verlangen.
+#qe
+
+#q(2p) Ordne jeder Marktform ihre Beschreibung zu.
+#match
+Polypol :: viele Anbietende, viele Nachfragende
+Oligopol :: wenige Anbietende, viele Nachfragende
+Angebotsmonopol :: ein Anbieter, viele Nachfragende
+:: viele Anbietende, ein Nachfragender
+#explain Viele Anbietende und nur ein Nachfragender bilden ein Nachfragemonopol.
+#qe
+
+#q(2p) Bringe die Phasen des Konjunkturzyklus in die richtige Reihenfolge, beginnend mit dem Aufschwung.
+#order
+Expansion
+Hochkonjunktur
+Rezession
+Depression
+#qe
+
+#q(2p) Was misst das Bruttoinlandsprodukt?
+#a Das BIP ist die Summe aller Waren und Dienstleistungen, die innerhalb eines Jahres in einer Volkswirtschaft erwirtschaftet werden.
+#qe
+
+#q(2p) Welche der folgenden Standortfaktoren gelten als harte Faktoren?
+#mc
+[x] Verkehrsanbindung
+[x] Steuern
+[ ] Image
+[x] Größe des Grundstücks
+[ ] Lebensqualität
+#explain Harte Faktoren sind exakt messbar. Image und Lebensqualität werden subjektiv bewertet.
+#qe
+
+#q(2p) Nenne die vier Produktionsfaktoren.
+#a Arbeit, Kapital, Wissen und natürliche Ressourcen.
+#qe
+
+#q(2p) Was ist Inflation, und wie wirkt sie auf die Kaufkraft?
+#a Inflation ist ein durchschnittlicher Anstieg der Preise über einen längeren Zeitraum. Das Geld verliert an Wert, daher sinkt die Kaufkraft.
+#qe
+
+#q(1p) Was bedeutet ein GINI-Koeffizient von 0?
+#mc
+[x] Das Einkommen ist vollkommen gleich verteilt.
+[ ] Eine Person besitzt das gesamte Einkommen.
+[ ] Das Land hat kein Wirtschaftswachstum.
+[ ] Die Lebenserwartung ist sehr niedrig.
+#qe
+
+#exame
+
+## Vollständige Prüfung
+
+#exam[Vollständige Prüfung](pass 50%, paged)
+
+#q(2p) Ordne die Wirtschaftsformen ihrem Kennzeichen zu.
+#match
+Subsistenzwirtschaft :: Produktion für den Eigenbedarf
+Tauschhandel :: Ware gegen Ware
+Planwirtschaft :: Der Staat legt Produktion und Verteilung fest
+Marktwirtschaft :: Angebot und Nachfrage steuern die Produktion
+:: Wirtschaften ohne jede Knappheit
+#qe
+
+#q(3p) Erkläre, warum Knappheit die Menschen zum Wirtschaften zwingt, und nenne zwei Situationen, in denen sie besonders spürbar wird.
+#a Die Bedürfnisse der Menschen sind sehr zahlreich, Güter und Dienstleistungen aber nur begrenzt verfügbar. Daher muss man überlegen, wie man Mittel sinnvoll einsetzt.
+
+**Situationen:** Rohstoffverknappung und Wirtschaftskrisen, in denen die Herstellung nur eingeschränkt möglich ist.
+#qe
+
+#q(3p) Welches ökonomische Prinzip liegt jeweils vor? Begründe.
+
+- **Fall A:** Eine Firma will mit einem Werbebudget von 10 000 Euro möglichst viele Personen erreichen.
+- **Fall B:** Eine Familie will mit möglichst wenig Treibstoff von Wien nach Graz fahren.
+
+#a **Fall A, Maximalprinzip:** Die Mittel (10 000 Euro) sind vorgegeben, der Output soll möglichst hoch sein.
+
+**Fall B, Minimalprinzip:** Das Ziel (Graz) ist vorgegeben, der Mitteleinsatz soll möglichst gering sein.
+#qe
+
+#q(3p) Eine Tischlerei nimmt einen Bankkredit auf und kauft damit eine Säge. Ordne Kredit, Säge, Holz und Berufserfahrung der Beschäftigten den Produktionsfaktoren zu. Verwende dabei auch die Unterteilung des Kapitals.
+#a Der Kredit ist Geldkapital, und zwar Fremdkapital. Die Säge ist Sachkapital. Das Holz zählt zu den natürlichen Ressourcen. Die Berufserfahrung gehört zum Faktor Wissen.
+#qe
+
+#q(4p) Beurteile die Aussagekraft der Maslowschen Bedürfnispyramide. Nenne zwei Kritikpunkte und erkläre, warum die Wirtschaft sie trotzdem verwendet.
+#a **Kritik (zwei genügen):**
+
+- Sie vereinfacht komplexe psychologische und soziale Zusammenhänge stark.
+- Sie gilt nicht für alle Kulturräume.
+- Auch in westlichen Wohlstandsgesellschaften trifft sie nicht auf alle Menschen zu.
+
+**Nutzen:** Sie ist einfach und anschaulich. Unternehmen können damit Bedürfnisse von Mitarbeitenden ermitteln und die Kundschaft grob einschätzen.
+#qe
+
+#q(3p) Ordne die Beispiele der passenden Bedürfnisstufe zu.
+#match
+Pensionsvorsorge :: Sicherheitsbedürfnisse
+Treffen mit dem Freundeskreis :: Soziale Bedürfnisse
+Teures Auto als Statussymbol :: Anerkennung
+Kreatives Hobby :: Selbstverwirklichung
+Schlaf :: Grundbedürfnisse
+#qe
+
+#q(4p) Ein Werbespot zeigt lachende Jugendliche am Strand, die ein Erfrischungsgetränk trinken. Analysiere, welche Ziele die Werbung verfolgt und warum Jugendliche als Zielgruppe interessant sind.
+#a **Ziele:** Der Spot macht auf das Produkt aufmerksam, weckt ein Bedürfnis, zeigt eine heile Welt und verbindet das Getränk mit positiven Emotionen und einem positiven Lebensgefühl. Er spricht das Unterbewusste an. Letztlich soll er den Absatz fördern.
+
+**Zielgruppe:** Jugendliche haben ein eigenes Kaufverhalten, vielen wird starkes Markenbewusstsein nachgesagt, und ihr Anteil am Konsum wird immer wichtiger.
+#qe
+
+#q(2p) Welche Aussagen über Güter sind richtig?
+#mc
+[x] Eine Maschine in einer Fabrik ist ein Investitionsgut.
+[ ] Drucker und passende Tinte sind Substitutionsgüter.
+[x] Ein Patent ist ein immaterielles Gut.
+[ ] Knappe Güter haben keinen Preis.
+#explain Drucker und Tinte ergänzen einander und sind Komplementärgüter. Freie Güter haben keinen Preis, knappe schon.
+#qe
+
+#q(2p) Der Preis von Butter steigt stark. Wie verändert sich vermutlich die Nachfrage nach Margarine? Begründe.
+#a Sie steigt. Margarine kann Butter ersetzen, daher weichen viele Konsumierende auf das billigere Produkt aus.
+#qe
+
+#q(3p) Ordne die Beispiele der Güterart nach Rivalität und Ausschließbarkeit zu.
+#match
+Jacke :: Individualgut
+Kabelfernsehen :: Clubgut
+Fische im offenen Meer :: Allmendegut
+Landesverteidigung :: Öffentliches Gut
+#qe
+
+#q(3p) Erkläre anhand der Kriterien Rivalität und Ausschluss, warum ein Feuerwerk ein öffentliches Gut ist. Wann passt die Einordnung öffentlicher Verkehrsmittel als Clubgut nicht mehr?
+#a Beim Feuerwerk stört eine zusätzliche Person die anderen nicht (keine Rivalität), und niemand kann am Zuschauen gehindert werden (kein Ausschluss).
+
+Öffentliche Verkehrsmittel sind nur ohne Rivalität, solange genug Platz ist. Bei Überfüllung nimmt jeder Fahrgast anderen Platz weg.
+#qe
+
+#q(2p) Bringe die Entwicklung des Marktes in die richtige zeitliche Reihenfolge.
+#order
+Oikos als Zentrum der Hausgemeinschaft
+Bauern produzieren für sich und ihre Lehensherren
+Handelsplätze entstehen durch die Stadtentwicklung
+Massenproduktion für weltweite Märkte
+Moderne Konsumgesellschaft in den USA
+Virtuelle Märkte
+#qe
+
+#q(2p) Wer nimmt am Markt teil?
+#mc
+[x] Der Staat
+[x] Jugendliche, die einkaufen
+[x] Personen, die spekulieren
+[x] Menschen, die ohne offizielle Anmeldung arbeiten
+[ ] Ein Hof, der ausschließlich für den Eigenbedarf produziert und nichts tauscht
+#explain Wer nichts kauft, verkauft oder tauscht, betreibt reine Subsistenzwirtschaft ohne Markt.
+#qe
+
+#q(4p) Beschreibe das Diagramm. Erkläre den Verlauf beider Kurven aus den Interessen der Beteiligten und lies ab, bei welchem Preis und welcher Menge ungefähr sie sich schneiden.
+
+![Preis-Mengen-Diagramm mit den Kurven Angebot und Nachfrage](angebot-nachfrage-modell.png)
+
+#a Die senkrechte Achse zeigt den Preis, die waagrechte die Menge.
+
+**Nachfrage:** Sie fällt von links oben nach rechts unten, weil Konsumierende wenig zahlen wollen und bei hohen Preisen weniger kaufen.
+
+**Angebot:** Es steigt von links unten nach rechts oben, weil Unternehmen ihren Gewinn maximieren und bei hohen Preisen mehr verkaufen wollen.
+
+**Schnittpunkt:** Preis etwa 20, Menge etwa 240 bis 250.
+#qe
+
+#q(2p) Bei einem Preis von 15 Euro werden 110 Stück angeboten und 310 Stück nachgefragt. Wie viele Stück fehlen am Markt?
+#input(200) Stück
+#explain 310 - 110 = 200. Es besteht ein Nachfrageüberhang.
+#qe
+
+#q(3p) Zu einem Preis von 40 Euro werden 450 Stück einer Ware angeboten, aber nur 90 nachgefragt. Erkläre, wie der Markt laut Modell reagiert und wann die Entwicklung endet.
+#a Es gibt einen starken Angebotsüberhang von 360 Stück. Die Anbietenden müssen den Preis senken, um ihre Ware zu verkaufen. Dadurch steigt die Nachfrage, und das Angebot geht zurück. Die Entwicklung endet beim Gleichgewichtspreis, wenn beide Mengen gleich groß sind.
+#qe
+
+#q(2p) Warum folgen Grundnahrungsmittel und Luxusgüter nicht immer der Regel "je höher der Preis, desto geringer die Nachfrage"?
+#a Grundnahrungsmittel braucht man täglich und kauft sie auch bei höheren Preisen. Bei Luxusgütern kann ein hoher Preis den Reiz und damit die Nachfrage sogar erhöhen.
+#qe
+
+#q(4p) Ein österreichisches Textilunternehmen verlagert seine Produktion nach Bangladesch. Erläutere den Grund und die Folgen für beide Länder.
+#a **Grund:** Hohes Angebot und niedrige Preise erzeugen Kostendruck. In Bangladesch sind die Löhne viel niedriger.
+
+**Österreich:** Arbeitsplätze gehen verloren.
+
+**Bangladesch:** Es entstehen Arbeitsplätze, aber mit einem Bruchteil des österreichischen Lohns, oft schlechteren Arbeitsbedingungen und mangelhaftem Umweltschutz.
+#qe
+
+#q(3p) Ordne jeder Situation die passende Inflationsart zu.
+#match
+Eine Dürre vernichtet die Getreideernte :: Angebotsinflation
+Der Wechselkurs verschlechtert sich, Erdöl aus dem Ausland wird teurer :: Importierte Inflation
+Der Staat lässt sehr viel neues Geld drucken :: Geldmengeninflation
+Haushalte wollen plötzlich viel mehr kaufen :: Nachfrageinflation
+#qe
+
+#q(3p) Erkläre, was Spekulationshandel ist und warum Börsenkurse stark schwanken können.
+#a Beim Spekulationshandel geht es nicht um die Lieferung der Ware, sondern um den Gewinn aus der Differenz zwischen billigem Einkauf und teurem Verkauf.
+
+Kurse ergeben sich aus Angebot und Nachfrage. Diese hängen von den unterschiedlichen Erwartungen und Einschätzungen der Marktteilnehmenden ab und können sich rasch ändern.
+#qe
+
+#q(2p) Ordne die Aktienindizes ihrem Land zu.
+#match
+ATX :: Österreich
+DAX :: Deutschland
+Nikkei 225 :: Japan
+S&P 500 :: USA
+CAC 40 :: Frankreich
+:: Schweiz
+#qe
+
+#q(2p) Wozu dient ein Aktienindex?
+#a Er bildet den durchschnittlichen Wert der Kurse eines Marktes ab und zeigt, in welche Richtung dieser sich bewegt. So kann man die Entwicklung von Branchen, Ländern und Regionen darstellen und vergleichen.
+#qe
+
+#q(3p) Warum ist das Polypol ein Idealmodell, das in der Praxis kaum vorkommt? Nenne auch eine Branche in Österreich, die stattdessen stark von wenigen Anbietern geprägt ist.
+#a Das Modell verlangt sehr viele Anbietende und Nachfragende, vollständige Information aller und keinen Einfluss Einzelner auf den Preis. In der Realität fehlt oft Information, und große Unternehmen haben Marktmacht.
+
+**Branche:** Medienmarkt oder Lebensmittelmarkt.
+#qe
+
+#q(4p) Die OPEC-Staaten beschließen, weniger Erdöl zu fördern. Erkläre die Wirkung auf den Preis, benenne die Art des Kartells und begründe, warum Kartelle stark reglementiert sind.
+#a Das Angebot sinkt bei zunächst gleicher Nachfrage, daher steigt der Preis. Weil die Fördermenge abgesprochen wird, handelt es sich um ein **Mengenkartell**. Kartelle sind reglementiert, weil sie den Wettbewerb verzerren und den Konsumierenden schaden können, etwa durch überhöhte Preise.
+#qe
+
+#q(1p) In welcher Stadt hat die OPEC seit 1965 ihren Hauptsitz?
+#input(Wien; Vienna)
+#qe
+
+#q(3p) Vergleiche das Modell des Homo oeconomicus mit deinem eigenen Kaufverhalten. Gib ein Beispiel, in dem Menschen anders handeln, als das Modell annimmt.
+#a Der Homo oeconomicus entscheidet immer rational und maximiert seinen Gewinn oder Nutzen. Menschen kaufen aber auch spontan, aus Gewohnheit oder wegen einer Marke, die sie mit positiven Gefühlen verbinden. Das eigene Beispiel ist frei, muss aber die Abweichung vom Modell zeigen.
+#qe
+
+#q(3p) Ordne die Begriffe ihrer Bedeutung zu.
+#match
+Überschuldung :: Schulden sind höher als das Eigentum
+Zahlungsunfähigkeit :: Laufende Rechnungen können nicht bezahlt werden
+Insolvenzverfahren :: Geregelter Ablauf, um Schulden bestmöglich zu begleichen
+Innovation :: Neuerung am Markt
+#qe
+
+#q(4p) Erkläre am Beispiel des Autofahrens, was negative externe Effekte sind und warum man dabei von Marktversagen spricht.
+#a Autofahren verursacht Kosten wie Luftverschmutzung und Straßenschäden. Diese zahlen die Fahrenden nicht direkt, sondern Dritte, also Gesellschaft und Umwelt. Der Preis enthält daher nicht die tatsächlichen Kosten. Der Markt versagt, weil das Gut zu billig ist und zu viel genutzt wird.
+#qe
+
+#q(4p) Mehrere Bauern lassen ihre Kühe auf einer gemeinsamen Weide grasen. Erkläre mit der Tragik der Allmende, was passieren kann, warum der freiwillige Verzicht Einzelner nicht reicht und was helfen könnte.
+#hint Vergleiche die Weide mit dem Fischbestand im Meer.
+#a Jeder Bauer hat den vollen Vorteil einer zusätzlichen Kuh, der Schaden an der Weide verteilt sich auf alle. Daher stellen alle mehr Kühe auf die Weide, bis sie überweidet ist und niemandem mehr nützt.
+
+Verzichtet nur einer, nutzen die anderen seinen Anteil. Helfen können gemeinsame Regeln, z. B. eine Höchstzahl an Kühen pro Hof, vergleichbar mit Fangquoten.
+#qe
+
+#q(4p) Ein Stahlwerk und eine Softwarefirma suchen einen Standort. Vergleiche, welche Standortfaktoren jeweils wichtig sind, und erkläre daran den Begriff Footloose Industry.
+#a **Stahlwerk:** Harte Faktoren überwiegen, z. B. Rohstoffnähe, Verkehrsanbindung, ein großes, erweiterbares Grundstück und Absatzmärkte.
+
+**Softwarefirma:** Wichtig sind eher der Arbeitsmarkt, Bildung, Lebensqualität und Image.
+
+Die Softwarefirma zählt zur **Footloose Industry**. Sie ist kaum an Standortfaktoren wie Rohstoffnähe gebunden und kann leicht umziehen oder Aufgaben auslagern (Outsourcing).
+#qe
+
+#q(2p) Das nominelle BIP eines Landes wächst um 6 %, die Inflation beträgt 4 %. Um wie viel Prozent wächst das reale BIP ungefähr?
+#input(2±0.1) %
+#explain 6 % - 4 % = 2 %. Das reale BIP rechnet Preissteigerungen heraus.
+#qe
+
+#q(2p) Eine Person wohnt in Österreich und pendelt zur Arbeit nach Bratislava. Zählt ihre Arbeitsleistung zum österreichischen BIP oder zum österreichischen BNP? Begründe.
+#a Sie zählt zum BNP, weil dieses die Leistung von Inländern im Ausland einbezieht. Zum österreichischen BIP zählt sie nicht, weil die Leistung in der Slowakei erbracht wird.
+#qe
+
+#q(4p) Das BIP pro Kopf betrug 2023 in Burundi 327 US-Dollar, in Österreich 56 856 US-Dollar. Erkläre, warum dieser Vergleich den tatsächlichen Wohlstand nur unzureichend zeigt, und schlage eine besser geeignete Kennzahl vor.
+#a Das BIP erfasst Hausarbeit, Schwarzarbeit und Subsistenzwirtschaft nicht. Gerade in Ländern des Globalen Südens verzerrt das den Vergleich. Außerdem zeigt der Durchschnitt nicht, wie das Einkommen verteilt ist.
+
+**Besser geeignet:** der HDI, weil er auch Lebenserwartung und Bildung einbezieht. Der GINI-Koeffizient zeigt ergänzend die Verteilung.
+#qe
+
+#q(1p) In welchem Land wurde das Bruttonationalglück erstmals erhoben?
+#mc
+[ ] Luxemburg
+[ ] Peru
+[x] Bhutan
+[ ] Schweiz
+#qe
+
+#q(5p) "Ohne Wirtschaftswachstum gibt es keinen Wohlstand." Nenne je zwei Argumente für und gegen Wachstum und nimm begründet Stellung.
+#a **Für Wachstum:** Es schafft Arbeitsplätze, erhält durch Umverteilung den sozialen Frieden und hilft beim Schuldenabbau (zwei davon).
+
+**Gegen Wachstum:** Ressourcen sind begrenzt, worauf schon der Club of Rome hinwies. Umweltzerstörung und Klimawandel entziehen künftigem Wirtschaften die Basis.
+
+Die Stellungnahme ist frei. Sie muss die Argumente abwägen und nachvollziehbar begründet sein.
+#qe
+
+#q(3p) Ordne die Beobachtungen der passenden Konjunkturphase zu.
+#match
+Einkommen steigen, neue Branchen entstehen :: Expansion
+Das Wachstum ist am größten, der Markt ist bald gesättigt :: Hochkonjunktur
+Die Produktion geht zurück, die Arbeitslosigkeit beginnt zu steigen :: Rezession
+Viele Betriebe schließen, es herrscht Massenarbeitslosigkeit :: Depression
+#qe
+
+#q(3p) Erkläre am Beispiel Spaniens, wie ein Boom in eine Krise umschlagen kann.
+#a In Spanien gab es einen beispiellosen Bauboom. Es entstanden mehr Wohnungen, als nachgefragt wurden, der Markt war gesättigt. 2008 kam die Krise, und Hunderttausende Neubauten standen leer. Auf die Hochkonjunktur folgt der Abschwung, weil Nachfrage und Produktion zurückgehen.
+#qe
+
+#q(2p) Im Winter sinkt die Beschäftigung in der Bauwirtschaft. Ist das eine saisonale oder eine konjunkturelle Schwankung? Begründe.
+#a Es ist eine saisonale Schwankung. Sie dauert nur kurz und betrifft eine bestimmte Branche. Konjunkturelle Schwankungen betreffen mehr Branchen und einen längeren Zeitraum.
+#qe
+
+#q(3p) Bringe die Leittechnologien der Kondratjewzyklen in die richtige Reihenfolge.
+#order
+Dampfmaschine und Textilindustrie
+Eisenbahn und Telegrafie
+Elektrifizierung
+Automobil und Massenproduktion
+Informations- und Kommunikationstechnologie
+Erneuerbare Energien und künstliche Intelligenz
+#qe
+
+#q(4p) Vergleiche die Ansätze von Kondratjew und Schumpeter. Nenne außerdem zwei weitere Ursachen für Konjunkturschwankungen.
+#a **Gemeinsam:** Beide sehen in Neuerungen den Antrieb der Wirtschaft.
+
+**Kondratjew:** Neue Technologien lösen Zyklen von 40 bis 50 Jahren aus.
+
+**Schumpeter:** Der Wettbewerb zwingt Unternehmen zu ständiger Innovation. Sie treiben den Fortschritt selbst voran.
+
+**Weitere Ursachen:** Überproduktion, mangelnde Nachfrage, externe Schocks wie Missernten, Geldpolitik (Kreditzinsen) oder fehlendes Vertrauen (zwei davon).
+#qe
+
+#q(3p) Warum greift der Staat in die Wirtschaft ein? Nenne zwei Bereiche und je ein Mittel.
+#a Gegensätze wie Arbeit und Kapital oder Arm und Reich können das Wirtschaftssystem in eine Krise stürzen. Der Staat will es stabilisieren und auf Wachstumskurs halten.
+
+**Bereiche (zwei davon):** Arbeitskraft durch das Arbeitsrecht, Geld durch Geldmenge und Zinspolitik, Wettbewerb durch Gesetze, Steuern und Förderungen, Ökologie durch Umweltvorschriften.
+#qe
+
+#q(3p) Welche Merkmale kennzeichnen den Postfordismus?
+#mc
+[x] Privatisierung staatlicher Einrichtungen
+[ ] Besonders starke Gewerkschaften
+[x] Abbau von Vorschriften für Finanzmärkte
+[ ] Die Politik dominiert die Ökonomie
+[x] Neoliberale Wirtschaftspolitik
+#explain Starke Gewerkschaften und der Vorrang der Politik kennzeichnen den Fordismus der Nachkriegszeit.
+#qe
+
+#exame
