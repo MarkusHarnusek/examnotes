@@ -1,1 +1,45 @@
 # examnotes
+
+A web app for browsing and reading `.mdp` notes.
+
+## Run
+
+Requires Node.js 22 or later. The `@markusharnusek/markdown-converter` package is hosted on GitHub Packages, so the installation needs a GitHub token with the `read:packages` scope in `GITHUB_TOKEN`.
+
+```sh
+cd app
+npm ci
+npm run dev
+```
+
+`npm run build` writes the static site to `app/dist`, and `npm run preview` serves it. Set `BASE_PATH` for the build when the site is not at the root of its domain, for example `/examnotes/`.
+
+## Add notes
+
+Place notes in `app/data`, in any folder structure:
+
+```
+app/data/
+  math/
+    derivatives/
+      derivatives.mdp
+      graph.png
+```
+
+- Each folder that directly contains `.mdp` files is one row of the table. When a folder contains several, the row combines their metadata, and the viewer shows links to switch between them.
+- Image paths in a note are relative to the note's folder: `![Graph](graph.png)`. File names are case-sensitive.
+- `[[Title]]` and `[[Title#Heading]]` link to another note by its title.
+- The development server reloads when files change. A deployed site needs a new build.
+
+Each file starts with its metadata:
+
+```
+#meta
+title: Derivatives
+subject: Math
+tags: calculus, analysis
+semester: 3
+#metae
+```
+
+`title` and `subject` are required. The optional standard fields are `topic`, `description`, `tags`, `author`, `language`, `created`, `updated`, `exam` (dates as `YYYY-MM-DD`) and `difficulty` (1 to 5). The table shows the title (as "Name"), subject and description. The search covers all fields, including custom ones. Folder and file names are never displayed. Notes without a title appear as "Untitled", and the browser console lists all metadata problems.
