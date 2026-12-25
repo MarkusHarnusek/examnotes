@@ -16,6 +16,8 @@ npm run dev
 
 ## Add notes
 
+Run `./scripts/new-exam-note.ps1` (PowerShell) or `bash scripts/new-exam-note.sh` to create the folder and files of a new exam note. `EXAM_NOTE_WORKFLOW.md` describes the steps that follow.
+
 Place notes in `app/data`, in any folder structure:
 
 ```

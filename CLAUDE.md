@@ -6,6 +6,10 @@ NEVER commit or push any code even if explicitly told to do so.
 
 ALWAYS have markdown files be all uppercase
 
+## Exam Notes
+
+ALWAYS read and follow [EXAM_NOTE_WORKFLOW.md](EXAM_NOTE_WORKFLOW.md) before creating or changing an exam note (`.mdp` files in `app/data`), or deleting its `temp` folder.
+
 ## Caveman Style: Professional Technical English
 
 ### Core Principle
