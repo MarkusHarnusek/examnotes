@@ -1,11 +1,11 @@
 # Creates the folder, the pages and the `temp` folder of a new exam note in app/data,
-# and opens `temp` in Explorer. Keep the behavior in sync with new-exam-note.sh.
+# and opens `temp` in Explorer. Then runs Claude Code on it, and offers to commit and push the
+# notes. Keep the behavior in sync with new-exam-note.sh.
 # This file is ASCII only: Windows PowerShell 5.1 misreads UTF-8 scripts without a BOM.
 $ErrorActionPreference = 'Stop'
 
-$dataDir = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../app/data')).ProviderPath
-$dash = [char]0x2013
-$germanSuffix = "Pr$([char]0xFC)fung"
+$repoDir = Split-Path -Parent $PSScriptRoot
+$dataDir = (Resolve-Path -LiteralPath (Join-Path $repoDir 'app/data')).ProviderPath
 
 function Show-Problem([string]$Message) { Write-Host $Message -ForegroundColor Yellow }
 
@@ -38,9 +38,7 @@ $isTitle = {
     $used = @(Get-ChildItem -LiteralPath $dataDir -Recurse -File -Filter '*.mdp' |
         ForEach-Object { Get-Content -LiteralPath $_.FullName -Encoding UTF8 } |
         ForEach-Object { if ($_ -match '^\s*title:\s*(.*?)\s*$') { $Matches[1] } })
-    foreach ($title in $value, "$value $dash $germanSuffix", "$value $dash Exam") {
-        if ($used -contains $title) { return "The title `"$title`" is already in use." }
-    }
+    if ($used -contains $value) { return "The title `"$value`" is already in use." }
 }
 
 $isLanguage = {
@@ -135,11 +133,125 @@ while ($true) {
     else { break }
 }
 
-$suffix = if ($meta.language -match '^de(-|$)') { $germanSuffix } else { 'Exam' }
 $temp = Join-Path $target 'temp'
 [void][IO.Directory]::CreateDirectory($temp)
 Write-Page $summary $title $fields
-Write-Page $exam "$title $dash $suffix" $fields
+Write-Page $exam $title $fields
 
 Write-Host "`nCreated the exam note in $target`nPlace the raw notes in $temp"
 Invoke-Item -LiteralPath $temp
+
+$defaultMessage = 'update: exam notes'
+
+# Runs Claude Code in the repository until the user closes it.
+ function Invoke-Claude([string[]]$Arguments) {
+    if (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
+        Show-Problem 'The command "claude" was not found. Install Claude Code, or add it to PATH.'
+        return
+    }
+    Push-Location -LiteralPath $repoDir
+    try {
+        & claude @Arguments
+        if ($LASTEXITCODE -ne 0) { Show-Problem 'Claude Code ended with an error.' }
+    }
+    finally { Pop-Location }
+}
+
+function Start-Claude {
+    $script:sessionId = [guid]::NewGuid().ToString()
+    $folder = 'app/data' + $target.Substring($dataDir.Length).Replace('\', '/')
+    Invoke-Claude '--session-id', $script:sessionId, "Follow EXAM_NOTE_WORKFLOW.md to write the exam note in this folder: $folder"
+}
+
+# Lets the user edit a line that already contains $Text. Read-Host cannot do that.
+function Edit-Line([string]$Text) {
+    # Without a console, there are no keys to read.
+    if ([Console]::IsInputRedirected) { return Read-Line '>' }
+
+    [Console]::Write('> ')
+    $left = [Console]::CursorLeft
+    $width = [Math]::Max(1, [Console]::WindowWidth - $left - 1)
+    $cursor = $Text.Length
+    while ($true) {
+        # A line that is longer than the window scrolls with the cursor.
+        $start = [Math]::Max(0, $cursor - $width + 1)
+        $visible = $Text.Substring($start, [Math]::Min($width, $Text.Length - $start))
+        [Console]::CursorLeft = $left
+        [Console]::Write($visible.PadRight($width))
+        [Console]::CursorLeft = $left + $cursor - $start
+
+        $key = [Console]::ReadKey($true)
+        switch ($key.Key) {
+            'Enter' { [Console]::WriteLine(); return $Text.Trim() }
+            'Escape' { $Text = ''; $cursor = 0 }
+            'LeftArrow' { if ($cursor -gt 0) { $cursor-- } }
+            'RightArrow' { if ($cursor -lt $Text.Length) { $cursor++ } }
+            'Home' { $cursor = 0 }
+            'End' { $cursor = $Text.Length }
+            'Backspace' { if ($cursor -gt 0) { $cursor--; $Text = $Text.Remove($cursor, 1) } }
+            'Delete' { if ($cursor -lt $Text.Length) { $Text = $Text.Remove($cursor, 1) } }
+            default {
+                if (-not [char]::IsControl($key.KeyChar)) {
+                    $Text = $Text.Insert($cursor, [string]$key.KeyChar)
+                    $cursor++
+                }
+            }
+        }
+    }
+}
+
+# Commits all changes in app/data, and nothing else, then pushes main.
+function Publish-Notes {
+    $branch = git -C $repoDir branch --show-current
+    if ($LASTEXITCODE -ne 0) { return }
+    if ($branch -cne 'main') {
+        Show-Problem "The current branch is `"$branch`". Switch to main first."
+        return
+    }
+    $changes = @(git -C $repoDir status --short --untracked-files=all -- app/data)
+    if ($LASTEXITCODE -ne 0) { return }
+    $commits = @(git -C $repoDir log --oneline origin/main..main)
+    if ($LASTEXITCODE -ne 0) { return }
+    if ($changes.Count + $commits.Count -eq 0) {
+        Write-Host 'There is nothing to commit or push.'
+        return
+    }
+    if ($commits.Count -gt 0) { Write-Host "`nEarlier commits that are pushed too:`n$($commits -join "`n")" }
+
+    # Without changes, only push: an earlier push may have failed.
+    if ($changes.Count -gt 0) {
+        Write-Host "`nChanges in app/data:`n$($changes -join "`n")`n"
+        Write-Host 'Commit message (Enter commits and pushes, an empty message cancels):'
+        $message = Edit-Line $defaultMessage
+        if (-not $message) { return }
+
+        git -C $repoDir add --all -- app/data
+        if ($LASTEXITCODE -ne 0) { return }
+        # A file, because Windows PowerShell 5.1 does not escape quotation marks in arguments.
+        $messageFile = [IO.Path]::GetTempFileName()
+        try {
+            [IO.File]::WriteAllText($messageFile, $message)
+            git -C $repoDir commit -F $messageFile -- app/data
+            $isCommitted = $LASTEXITCODE -eq 0
+        }
+        finally { Remove-Item -LiteralPath $messageFile }
+        if (-not $isCommitted) { Show-Problem 'The commit failed.'; return }
+    }
+    git -C $repoDir push origin main
+    if ($LASTEXITCODE -eq 0) { Write-Host 'Pushed to origin main.' }
+    else { Show-Problem 'The push failed. The commit is kept; select this option again to retry.' }
+}
+
+[void](Read-Line 'Press Enter to open Claude Code once the notes are in temp')
+Start-Claude
+
+while ($true) {
+    Write-Host "`nExam note: $title`n  c) Continue the Claude Code session`n  n) Start a new Claude Code session"
+    Write-Host "  p) Commit the changes in app/data and push to origin main`n  q) Quit"
+    $choice = Read-Line 'Selection'
+    if ($choice -eq 'c') { Invoke-Claude '--resume', $script:sessionId }
+    elseif ($choice -eq 'n') { Start-Claude }
+    elseif ($choice -eq 'p') { Publish-Notes }
+    elseif ($choice -eq 'q') { return }
+    else { Show-Problem 'Unknown selection.' }
+}

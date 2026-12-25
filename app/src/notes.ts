@@ -93,9 +93,12 @@ export const findNote = (path: string) => notes.find((note) => note.path === pat
 
 export const findItemOf = (note: Note) => items.find((item) => item.notes.includes(note))
 
-/** The note that a `[[Title]]` link in `from` points to. Notes of the same directory take precedence. */
+/**
+ * The note that a `[[Title]]` link in `from` points to. Notes of the same directory take precedence.
+ * A link never points to `from` itself: the pages of an exam note share their title.
+ */
 export function findLinkedNote(title: string, from: Note): Note | undefined {
-  const matches = notes.filter((note) => compare(note.title, title) === 0)
+  const matches = notes.filter((note) => note !== from && compare(note.title, title) === 0)
   return matches.find((note) => directoryOf(note.path) === directoryOf(from.path)) ?? matches[0]
 }
 

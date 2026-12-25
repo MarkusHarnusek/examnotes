@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # Creates the folder, the pages and the `temp` folder of a new exam note in app/data.
+# Then runs Claude Code on it, and offers to commit and push the notes.
 # Keep the behavior in sync with new-exam-note.ps1.
 set -euo pipefail
 shopt -s nullglob
 
-data_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/../app/data" && pwd)"
+repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+data_dir="$repo_dir/app/data"
 
 fail() { printf '%s\n' "$1" >&2; }
 
@@ -35,15 +37,13 @@ is_required() { [ -n "$reply" ] || { fail 'A value is required.'; return 1; }; }
 is_title() {
   is_required || return 1
   case "$reply" in *['#[]<']*) fail 'The title must not contain #, [, ] or <.'; return 1 ;; esac
-  local title pattern
-  for title in "$reply" "$reply – Prüfung" "$reply – Exam"; do
+  local pattern
     # Not grep -F: Git Bash's grep crashes when -F and -i are combined.
-    pattern="$(printf '%s' "$title" | sed 's/[.*^$\\]/\\&/g')"
+    pattern="$(printf '%s' "$reply" | sed 's/[.*^$\\]/\\&/g')"
     if grep -rqi --include='*.mdp' -e "^[[:space:]]*title:[[:space:]]*$pattern[[:space:]]*$" "$data_dir"; then
-      fail "The title \"$title\" is already in use."
+      fail "The title \"$reply\" is already in use."
       return 1
     fi
-  done
 }
 
 is_language() {
@@ -123,13 +123,11 @@ select_folder
 
 printf '\nMetadata (leave optional fields empty to omit them)\n'
 fields=''
-language=''
 ask_field 'Title' is_title ''
 title="$reply"
 today="$(date +%Y-%m-%d)"
 while IFS='|' read -r name label check default <&3; do
   ask_field "$label" "$check" "$default"
-  if [ "$name" = language ]; then language="$reply"; fi
   if [ -n "$reply" ]; then fields+="$name: $reply"$'\n'; fi
 done 3<<FIELDS
 subject|Subject|is_required|
@@ -158,11 +156,90 @@ while true; do
   fi
 done
 
-suffix='Exam'
-case "$language" in [dD][eE]|[dD][eE]-*) suffix='Prüfung' ;; esac
-
 mkdir -p "$target/temp"
 write_page "$target/1-SUMMARY.mdp" "$title"
-write_page "$target/2-EXAM.mdp" "$title – $suffix"
+write_page "$target/2-EXAM.mdp" "$title"
 
 printf '\nCreated the exam note in %s\nPlace the raw notes in %s\n' "$target" "$target/temp"
+
+default_message='update: exam notes'
+
+new_session_id() {
+  od -An -N16 -tx1 /dev/urandom | tr -d ' \n' |
+    sed -E 's/^(.{8})(.{4}).(.{3}).(.{3})(.{12})$/\1-\2-4\3-8\4-\5/'
+}
+
+# Runs Claude Code in the repository until the user closes it.
+run_claude() {
+  if ! command -v claude > /dev/null; then
+    fail 'The command "claude" was not found. Install Claude Code, or add it to PATH.'
+    return
+  fi
+  (cd "$repo_dir" && claude "$@") || fail 'Claude Code ended with an error.'
+}
+
+start_claude() {
+  session_id="$(new_session_id)"
+  run_claude --session-id "$session_id" \
+    "Follow EXAM_NOTE_WORKFLOW.md to write the exam note in this folder: app/data${target#"$data_dir"}"
+}
+
+# Lets the user edit the default commit message. `reply` is empty when the user cancels.
+ask_message() {
+  reply=''
+  if (( BASH_VERSINFO[0] < 4 )); then
+    fail 'Editing the commit message needs Bash 4 or later.'
+    return
+  fi
+  printf 'Commit message (Enter commits and pushes, an empty message cancels):\n'
+  IFS= read -r -e -i "$default_message" -p '> ' reply || reply=''
+  reply="${reply%$'\r'}"
+  [[ "$reply" =~ [^[:space:]] ]] || reply=''
+}
+
+# Commits all changes in app/data, and nothing else, then pushes main.
+publish_notes() {
+  local branch changes commits
+  branch="$(git -C "$repo_dir" branch --show-current)" || return 0
+  if [ "$branch" != main ]; then
+    fail "The current branch is \"$branch\". Switch to main first."
+    return
+  fi
+  changes="$(git -C "$repo_dir" status --short --untracked-files=all -- app/data)" || return 0
+  commits="$(git -C "$repo_dir" log --oneline origin/main..main)" || return 0
+  if [ -z "$changes$commits" ]; then
+    printf 'There is nothing to commit or push.\n'
+    return
+  fi
+  [ -z "$commits" ] || printf '\nEarlier commits that are pushed too:\n%s\n' "$commits"
+
+  # Without changes, only push: an earlier push may have failed.
+  if [ -n "$changes" ]; then
+    printf '\nChanges in app/data:\n%s\n\n' "$changes"
+    ask_message
+    [ -n "$reply" ] || return 0
+    git -C "$repo_dir" add --all -- app/data || return 0
+    git -C "$repo_dir" commit -m "$reply" -- app/data || { fail 'The commit failed.'; return; }
+  fi
+  if git -C "$repo_dir" push origin main; then
+    printf 'Pushed to origin main.\n'
+  else
+    fail 'The push failed. The commit is kept; select this option again to retry.'
+  fi
+}
+
+ask 'Press Enter to open Claude Code once the notes are in temp'
+start_claude
+
+while true; do
+  printf '\nExam note: %s\n  c) Continue the Claude Code session\n  n) Start a new Claude Code session\n' "$title"
+  printf '  p) Commit the changes in app/data and push to origin main\n  q) Quit\n'
+  ask 'Selection'
+  case "$reply" in
+    [cC]) run_claude --resume "$session_id" ;;
+    [nN]) start_claude ;;
+    [pP]) publish_notes ;;
+    [qQ]) exit 0 ;;
+    *) fail 'Unknown selection.' ;;
+  esac
+done

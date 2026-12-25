@@ -27,9 +27,11 @@ The user runs one of these scripts from the repository root:
 bash scripts/new-exam-note.sh      # Bash
 ```
 
-The script lets the user navigate `app/data`, select or create a folder, and enter the metadata. It then creates the topic folder, both pages and `temp`. The user places the raw notes in `temp` and asks the agent to continue.
+The script lets the user navigate `app/data`, select or create a folder, and enter the metadata. It then creates the topic folder, both pages and `temp`. The user places the raw notes in `temp` and presses Enter. The script then opens Claude Code with a prompt that names the topic folder.
 
-The scripts are interactive, so the agent does not run them.
+When the user closes Claude Code, the script offers to continue the session, start a new one, or commit all changes in `app/data` and push them to `origin main`. The commit message defaults to `update: exam notes` and can be edited; an empty message cancels.
+
+The scripts are interactive, so the agent does not run them. Committing and pushing is up to the user; the agent never does either.
 
 ### 2. Read the notes
 
@@ -50,6 +52,7 @@ The scripts are interactive, so the agent does not run them.
 - A `language` other than `de` that the user entered in the script counts as such a request. Keep `language` consistent with the language of the pages.
 - Copy the images that the pages use from `temp` to the topic folder, and reference the copies. References into `temp` break when it is deleted.
 - Do not modify the files in `temp`.
+- Do not use em dashes, en dashes or emojis in the pages, including titles and headings.
 
 ### 4. Verify
 
@@ -74,7 +77,7 @@ Update both pages when a change affects both, repeat step 4, and hand off again.
 
 ### 7. Clean up after approval
 
-Delete the topic's `temp` folder only after the user explicitly approves both the summary and the exam. A change request, a question or the approval of only one page is not approval. Before the deletion, confirm that neither page references `temp`. Delete nothing else. Git ignores `temp`, so the deletion cannot be undone.
+Delete the topic's `temp` folder only after the user explicitly approves both the summary and the exam. A change request, a question or the approval of only one page is not approval. Before the deletion, confirm that neither page references `temp`. Delete nothing else. Git ignores `temp`, so the deletion cannot be undone. Then tell the user that they can close Claude Code to return to the script, which can commit and push the note.
 
 Until then, the local app lists `.mdp` files in `temp` as separate notes. Deployments do not include them, because Git ignores `temp`.
 
@@ -106,7 +109,7 @@ language: de
 
 ## Exam
 
-[Test your knowledge]([[Derivatives – Prüfung]])
+[Test your knowledge]([[Derivatives]])
 ```
 
 ## Exam Requirements
@@ -121,6 +124,7 @@ Rules for the questions:
 
 - Mix question types, and choose the type that suits the content. The full exam must include open questions that require explanation, application or transfer, not only recall.
 - Do not copy questions from the quick overview into the full exam. Cover the same core topics from a different angle.
+- Always require 50% to pass, in both exams: `#exam[Title](pass 50%)`. This follows the Austrian grading regulation (LBVO). Do not use another value.
 - Weight the points by difficulty and effort.
 - Give each open question a sample answer with `#a`. Add `#explain` where the reason for an answer is not obvious.
 - Write plausible wrong options, and ensure that each question has an unambiguous answer.
@@ -129,14 +133,14 @@ Rules for the questions:
 
 ```
 #meta
-title: Derivatives – Prüfung
+title: Derivatives
 subject: Math
 description: Rules and applications of derivatives
 tags: calculus, analysis
 language: de
 #metae
 
-# Derivatives – Prüfung
+# Derivatives
 
 ## Key Terms
 
@@ -146,7 +150,7 @@ language: de
 
 ## Quick Overview
 
-#exam[Quick Overview](pass 60%)
+#exam[Quick Overview](pass 50%)
 #q(1p) What is the derivative of $x^2$?
 #mc
 [x] $2x$
@@ -157,7 +161,7 @@ language: de
 
 ## Full Exam
 
-#exam[Full Exam](pass 60%, paged)
+#exam[Full Exam](pass 50%, paged)
 #q(4p) Explain the geometric meaning of the derivative.
 #hint Consider the tangent.
 #a It is the slope of the tangent at a point of the graph.
@@ -169,7 +173,7 @@ language: de
 
 - `#meta` must be on the first line of the file. `title` and `subject` are required. `README.md` lists the optional fields.
 - Use the same `subject`, `description` and `tags` on both pages. The app combines the values of both pages in one table row, and shows identical values only once.
-- Title the exam page `<summary title> – Prüfung`, or the equivalent in the language of the summary. The scripts use `Prüfung` for German and `Exam` for every other language. The link must match this title. Titles must be unique, and must not contain `#`, `[`, `]` or `<`, which break `[[Title]]` links.
+- Give both pages the same title: the name that the user entered, without a prefix or suffix. The exam link uses this title, and the app never resolves a link to the page that contains it. Titles of different topics must be unique, and must not contain `#`, `[`, `]` or `<`, which break `[[Title]]` links.
 
 ## `.mdp` Syntax Reference
 
@@ -236,7 +240,7 @@ A block starts with `#name` and ends with `#name` plus `e`, such as `#def` and `
 | Syntax | Purpose |
 | --- | --- |
 | `#cards[Title]` … `#cardse` | Deck; cards are `#card Front :: Back`, or `#card Front` and `#back` with content below |
-| `#exam[Title](pass 60%, paged)` … `#exame` | Exam; `paged` shows one question at a time |
+| `#exam[Title](pass 50%, paged)` … `#exame` | Exam; `paged` shows one question at a time |
 | `#q(2p) Prompt` … `#qe` | Question; without an answer type, it is an open question that the reader grades |
 | `#mc` | Choice, with `[x] right` and `[ ] wrong` per line; several `[x]` allow several answers |
 | `#tf(true) Statement` | True or false |
@@ -250,7 +254,7 @@ A block starts with `#name` and ends with `#name` plus `e`, such as `#def` and `
 
 - Lists cannot be nested. Use subheadings or `#tree` instead.
 - Any line that contains `|` outside a formula becomes a table row, even when the `|` is in inline code.
-- Empty table cells are dropped, which shifts the remaining cells. Write `–` in them.
+- Empty table cells are dropped, which shifts the remaining cells. Write `-` in them.
 - A `:` in a message such as `#ib` can cut off its text. Use another element for text with colons.
 - Separators such as `::` need a space on each side.
 
@@ -270,4 +274,4 @@ for (const path of process.argv.slice(1)) {
 
 - `metaIssues` and `issues` must be empty for both pages.
 - The exam page must have one deck and two exams.
-- The command does not check image paths or links to other pages. Verify that each image exists, and that the exam link matches the `title` of the exam page.
+- The command does not check image paths or links to other pages. Verify that each image exists, and that the exam link matches the shared `title` of the pages.
