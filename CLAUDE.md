@@ -10,6 +10,10 @@ ALWAYS have markdown files be all uppercase
 
 ALWAYS read and follow [EXAM_NOTE_WORKFLOW.md](EXAM_NOTE_WORKFLOW.md) before creating or changing an exam note (`.mdp` files in `app/data`), or deleting its `temp` folder.
 
+## Working Procedure
+
+Before any task, think about aspects the user hasn't clearly identified or hasn't thought about for that task and ask the user the questions with the multiple choice selection menu.
+
 ## Caveman Style: Professional Technical English
 
 ### Core Principle
