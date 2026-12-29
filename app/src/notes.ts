@@ -6,9 +6,10 @@ export interface Note {
   path: string
   /** Loads the text of the file. */
   loadSource(): Promise<string>
-  title: string
+  /** Absent when the metadata has none. */
+  title?: string
   /** Distinguishes the pages of a topic, which share their title. */
-  kind?: 'Summary' | 'Exam'
+  kind?: 'summary' | 'exam'
   /** The metadata as display text, by field name. Only fields that the file sets. */
   fields: Record<string, string>
   headings: string[]
@@ -30,8 +31,6 @@ export interface SearchResult {
   matches: string[]
 }
 
-const UNTITLED = 'Untitled'
-
 const compare = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' }).compare
 
 const directoryOf = (path: string) => path.slice(0, Math.max(0, path.lastIndexOf('/')))
@@ -44,7 +43,7 @@ function toFields({ extra, tags, ...standard }: DocumentMeta): Record<string, st
 /** The kind that a file name such as `1-SUMMARY.mdp` or `2-EXAM.mdp` states. */
 function kindOf(path: string): Note['kind'] {
   const kind = /(?:^|\/)(?:\d+-)?(summary|exam)\.mdp$/i.exec(path)?.[1]?.toLowerCase()
-  return kind === 'summary' ? 'Summary' : kind === 'exam' ? 'Exam' : undefined
+  return kind === 'summary' || kind === 'exam' ? kind : undefined
 }
 
 function toItem(directory: string, notes: Note[]): Item {
@@ -58,7 +57,6 @@ function toItem(directory: string, notes: Note[]): Item {
     })
     fields[name] = [...new Set(values)].join(', ')
   }
-  fields.title ??= UNTITLED
   const testDate = (fields.exam ?? '').replace(/(\d{4})-(\d{2})-(\d{2})/g, '$3.$2.$1')
   return { directory, notes, fields, testDate }
 }
@@ -77,7 +75,7 @@ function groupByDirectory(notes: Note[]): Item[] {
 const notes = pages
   .map(({ path, meta, headings, loadSource }): Note => {
     const fields = meta ? toFields(meta) : {}
-    return { path, loadSource, title: fields.title ?? UNTITLED, kind: kindOf(path), fields, headings }
+    return { path, loadSource, title: fields.title, kind: kindOf(path), fields, headings }
   })
   .sort((a, b) => compare(a.path, b.path))
 
@@ -87,7 +85,7 @@ export const items = groupByDirectory(notes).sort(
     Number(!a.fields.subject) - Number(!b.fields.subject) ||
     compare(a.fields.subject ?? '', b.fields.subject ?? '') ||
     compare(b.fields.exam ?? '', a.fields.exam ?? '') ||
-    compare(a.fields.title!, b.fields.title!),
+    compare(a.fields.title ?? '', b.fields.title ?? ''),
 )
 
 const VISIBLE_FIELDS = ['title', 'subject', 'description']
@@ -157,7 +155,7 @@ export const findItemOf = (note: Note) => items.find((item) => item.notes.includ
  * A link never points to `from` itself: the pages of an exam note share their title.
  */
 export function findLinkedNote(title: string, from: Note): Note | undefined {
-  const matches = notes.filter((note) => note !== from && compare(note.title, title) === 0)
+  const matches = notes.filter((note) => note !== from && note.title !== undefined && compare(note.title, title) === 0)
   return matches.find((note) => directoryOf(note.path) === directoryOf(from.path)) ?? matches[0]
 }
 

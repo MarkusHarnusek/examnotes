@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { Icon } from './Icon'
 import { Logo } from './Logo'
 import { linkTo, type Navigate } from './navigation'
@@ -11,15 +12,16 @@ interface NavBarProps {
 }
 
 export function NavBar({ onBack, navigate }: NavBarProps) {
+  const { t } = useTranslation()
   const { theme, isDark, setTheme, toggleTheme } = useTheme()
 
   return (
     <header className="nav">
-      <a className="nav-logo" aria-label="examnotes, home" {...linkTo(null, navigate)}>
+      <a className="nav-logo" aria-label={t('home')} {...linkTo(null, navigate)}>
         <Logo />
       </a>
       {onBack && (
-        <button type="button" className="icon-button" aria-label="Back" title="Back" onClick={onBack}>
+        <button type="button" className="icon-button" aria-label={t('back')} title={t('back')} onClick={onBack}>
           <Icon path="M19 12H5m7-7-7 7 7 7" />
         </button>
       )}
@@ -37,7 +39,8 @@ interface ThemeToggleProps {
 }
 
 function ThemeToggle({ isDark, onToggle }: ThemeToggleProps) {
-  const label = isDark ? 'Switch to light theme' : 'Switch to dark theme'
+  const { t } = useTranslation()
+  const label = t(isDark ? 'switchToLight' : 'switchToDark')
   return (
     <button type="button" className="icon-button" aria-label={label} title={label} onClick={onToggle}>
       {isDark ? (

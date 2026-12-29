@@ -1,5 +1,8 @@
+import { LANGUAGES } from '@markusharnusek/markdown-plus'
 import { useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Icon } from './Icon'
+import { LANGUAGE_NAMES, useLanguageChoice, type LanguageChoice } from './i18n'
 import type { Theme } from './theme'
 
 interface SettingsProps {
@@ -7,14 +10,13 @@ interface SettingsProps {
   onThemeChange(theme: Theme): void
 }
 
-const THEMES: { value: Theme; label: string }[] = [
-  { value: 'system', label: 'System' },
-  { value: 'light', label: 'Light' },
-  { value: 'dark', label: 'Dark' },
-]
+const THEMES: Theme[] = ['system', 'light', 'dark']
+const LANGUAGE_CHOICES: LanguageChoice[] = ['system', ...LANGUAGES]
 
 /** The settings button and the window that it opens above the current page. Changes apply immediately. */
 export function Settings({ theme, onThemeChange }: SettingsProps) {
+  const { t } = useTranslation()
+  const [language, setLanguage] = useLanguageChoice()
   const dialog = useRef<HTMLDialogElement>(null)
   const close = () => dialog.current?.close()
 
@@ -23,9 +25,9 @@ export function Settings({ theme, onThemeChange }: SettingsProps) {
       <button
         type="button"
         className="icon-button"
-        aria-label="Settings"
+        aria-label={t('settings')}
         aria-haspopup="dialog"
-        title="Settings"
+        title={t('settings')}
         onClick={() => dialog.current?.showModal()}
       >
         <Icon path="M3 6h9m4 0h5M14 4v4M3 12h3m4 0h11M8 10v4M3 18h11m4 0h3M16 16v4" />
@@ -39,30 +41,61 @@ export function Settings({ theme, onThemeChange }: SettingsProps) {
       >
         <div className="settings-content">
           <header className="settings-header">
-            <h2 id="settings-title">Settings</h2>
-            <button type="button" className="icon-button" aria-label="Close" title="Close" onClick={close}>
+            <h2 id="settings-title">{t('settings')}</h2>
+            <button type="button" className="icon-button" aria-label={t('close')} title={t('close')} onClick={close}>
               <Icon path="M6 6l12 12M18 6 6 18" />
             </button>
           </header>
-          <div className="setting" role="radiogroup" aria-labelledby="settings-theme">
-            <span id="settings-theme">Theme</span>
-            <div className="options">
-              {THEMES.map(({ value, label }) => (
-                <label key={value}>
-                  <input
-                    type="radio"
-                    name="theme"
-                    value={value}
-                    checked={theme === value}
-                    onChange={() => onThemeChange(value)}
-                  />
-                  {label}
-                </label>
-              ))}
-            </div>
-          </div>
+          <Setting
+            name="theme"
+            label={t('theme')}
+            options={THEMES.map((value) => ({ value, label: t(`themes.${value}`) }))}
+            value={theme}
+            onChange={onThemeChange}
+          />
+          <Setting
+            name="language"
+            label={t('language')}
+            options={LANGUAGE_CHOICES.map((value) =>
+              value === 'system' ? { value, label: t('systemLanguage') } : { value, label: LANGUAGE_NAMES[value], lang: value },
+            )}
+            value={language}
+            onChange={setLanguage}
+          />
         </div>
       </dialog>
     </>
+  )
+}
+
+interface SettingProps<Value extends string> {
+  name: string
+  label: string
+  /** `lang` is the language of the label, when it differs from the one of the interface. */
+  options: { value: Value; label: string; lang?: string }[]
+  value: Value
+  onChange(value: Value): void
+}
+
+function Setting<Value extends string>({ name, label, options, value, onChange }: SettingProps<Value>) {
+  const labelId = `settings-${name}`
+  return (
+    <div className="setting" role="radiogroup" aria-labelledby={labelId}>
+      <span id={labelId}>{label}</span>
+      <div className="options">
+        {options.map((option) => (
+          <label key={option.value} lang={option.lang}>
+            <input
+              type="radio"
+              name={name}
+              value={option.value}
+              checked={value === option.value}
+              onChange={() => onChange(option.value)}
+            />
+            {option.label}
+          </label>
+        ))}
+      </div>
+    </div>
   )
 }

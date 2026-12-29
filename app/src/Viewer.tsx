@@ -1,5 +1,7 @@
 import { attachMarkdown, convertMarkdown, findHeading, scrollToHeading } from '@markusharnusek/markdown-plus'
+import i18n from 'i18next'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { linkTo, type Location, type Navigate } from './navigation'
 import { findItemOf, findLinkedNote, resolveImage, type Note } from './notes'
 
@@ -12,7 +14,8 @@ interface ViewerProps {
 function createMissingImage(image: HTMLImageElement): HTMLElement {
   const box = document.createElement('span')
   box.className = 'missing-image'
-  box.textContent = `Image not found: ${image.alt || image.dataset.source || image.getAttribute('src')}`
+  const name = image.alt || image.dataset.source || image.getAttribute('src')
+  box.textContent = i18n.t('imageMissing', { image: name })
   return box
 }
 
@@ -60,9 +63,11 @@ function useSource(note: Note) {
 }
 
 export function Viewer({ note, location, navigate }: ViewerProps) {
+  const { t, i18n: { language } } = useTranslation()
   const source = useSource(note)
   // The memo also keeps the identity of `html`: a new object would make React reset the note's controls.
-  const page = useMemo(() => (source ? render(note, source) : null), [note, source])
+  // The controls contain texts of the current language, so a change of language converts the note again.
+  const page = useMemo(() => (source ? render(note, source) : null), [note, source, language])
   const frame = useRef<HTMLDivElement>(null)
   const navigateRef = useRef(navigate)
   navigateRef.current = navigate
@@ -90,8 +95,12 @@ export function Viewer({ note, location, navigate }: ViewerProps) {
     }
   }, [note, page])
 
+  // A change of language must not scroll back to the heading.
+  const scrolledLocation = useRef<Location>(null)
   useEffect(() => {
-    const heading = page && location.heading ? findHeading(page.headings, location.heading) : null
+    if (!page || scrolledLocation.current === location) return
+    scrolledLocation.current = location
+    const heading = location.heading ? findHeading(page.headings, location.heading) : null
     if (heading && frame.current) scrollToHeading(frame.current, heading.id)
   }, [page, location])
 
@@ -99,39 +108,40 @@ export function Viewer({ note, location, navigate }: ViewerProps) {
   return (
     <main className="viewer" aria-busy={source === undefined} tabIndex={-1}>
       {siblings.length > 1 && (
-        <nav className="siblings" aria-label="Pages of this topic">
+        <nav className="siblings" aria-label={t('topicPages')}>
           {siblings.map((sibling) => (
             <a
               key={sibling.path}
               aria-current={sibling === note ? 'page' : undefined}
               {...linkTo(sibling.path, navigate)}
             >
-              {sibling.kind ?? sibling.title}
+              {sibling.kind ? t(`kind.${sibling.kind}`) : (sibling.title ?? t('untitled'))}
             </a>
           ))}
         </nav>
       )}
       {source === undefined ? (
         <p className="message loading" role="status">
-          Loading…
+          {t('loading')}
         </p>
       ) : source === null ? (
         <p className="message" role="alert">
-          This note could not be loaded. Check your connection, then reload the page.
+          {t('noteNotLoaded')}
         </p>
       ) : source.trim() === '' ? (
-        <p className="message">This note is empty.</p>
+        <p className="message">{t('noteEmpty')}</p>
       ) : page ? (
         <div
           ref={frame}
           className="markdown-frame markdown-theme"
           role="region"
-          aria-label={note.title}
+          aria-label={note.title ?? t('untitled')}
+          lang={note.fields.language}
           tabIndex={0}
           dangerouslySetInnerHTML={page.html}
         />
       ) : (
-        <p className="message">This note cannot be displayed. Its file is malformed.</p>
+        <p className="message">{t('noteMalformed')}</p>
       )}
     </main>
   )

@@ -1,0 +1,52 @@
+import type { en } from './en'
+
+/** Avoids both "du" and "Sie": instructions use the infinitive. */
+export const de: typeof en = {
+  intro: 'Zusammenfassungen und Übungsprüfungen für Klassentests.',
+  topics: 'Themen',
+  topicCount_one: '{{count}} Thema',
+  topicCount_other: '{{count}} Themen',
+  filteredTopicCount_one: '{{shown}} von {{count}} Thema',
+  filteredTopicCount_other: '{{shown}} von {{count}} Themen',
+  noTopics: 'Es gibt noch keine Themen.',
+  noMatches: 'Keine Themen zu „{{query}}“ gefunden.',
+  searchTopics: 'Themen suchen',
+  searchHint: 'Am besten ein Fach oder ein Stichwort versuchen.',
+  clearSearch: 'Suche löschen',
+  name: 'Name',
+  description: 'Beschreibung',
+  testDate: 'Testdatum',
+  testDateShort: 'Test:',
+  pages: 'Seiten',
+  contains: 'Enthält: {{matches}}',
+  otherSubject: 'Sonstiges',
+  untitled: 'Ohne Titel',
+  kind: {
+    summary: 'Zusammenfassung',
+    exam: 'Prüfung',
+  },
+
+  home: 'examnotes, Startseite',
+  back: 'Zurück',
+  close: 'Schließen',
+  switchToLight: 'Zum hellen Design wechseln',
+  switchToDark: 'Zum dunklen Design wechseln',
+  settings: 'Einstellungen',
+  theme: 'Design',
+  themes: {
+    system: 'System',
+    light: 'Hell',
+    dark: 'Dunkel',
+  },
+  language: 'Sprache',
+  systemLanguage: 'System',
+
+  topicPages: 'Seiten zu diesem Thema',
+  loading: 'Wird geladen …',
+  noteMissing: 'Diese Notiz gibt es nicht. Vielleicht wurde sie verschoben oder gelöscht.',
+  showAllTopics: 'Alle Themen anzeigen',
+  noteNotLoaded: 'Die Notiz konnte nicht geladen werden. Bitte die Verbindung prüfen und die Seite neu laden.',
+  noteEmpty: 'Diese Notiz ist leer.',
+  noteMalformed: 'Die Notiz kann nicht angezeigt werden. Die Datei ist fehlerhaft.',
+  imageMissing: 'Bild nicht gefunden: {{image}}',
+}

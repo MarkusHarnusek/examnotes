@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Home } from './Home'
 import { NavBar } from './NavBar'
 import { linkTo, useLocation } from './navigation'
@@ -6,14 +7,20 @@ import { findNote } from './notes'
 import { Viewer } from './Viewer'
 
 export default function App() {
+  const { t } = useTranslation()
   const { location, navigate, goBack, setQuery } = useLocation()
   const { notePath, query } = location
   const isHome = notePath === null
   const note = isHome ? undefined : findNote(notePath)
 
   useEffect(() => {
-    document.title = note ? `${[note.title, note.kind].filter(Boolean).join(' – ')} | examnotes` : 'examnotes'
-  }, [note])
+    if (!note) {
+      document.title = 'examnotes'
+      return
+    }
+    const title = note.title ?? t('untitled')
+    document.title = `${note.kind ? `${title} – ${t(`kind.${note.kind}`)}` : title} | examnotes`
+  }, [note, t])
 
   // The link that had the focus is gone after a change of view. Home may already have focused the last topic.
   const focusedPath = useRef(notePath)
@@ -33,7 +40,7 @@ export default function App() {
         <Viewer key={note.path} note={note} location={location} navigate={navigate} />
       ) : (
         <main className="message" tabIndex={-1}>
-          This note does not exist. It may have been moved or deleted. <a {...linkTo(null, navigate)}>Show all topics</a>
+          {t('noteMissing')} <a {...linkTo(null, navigate)}>{t('showAllTopics')}</a>
         </main>
       )}
     </>

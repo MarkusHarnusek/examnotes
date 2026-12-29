@@ -41,13 +41,13 @@ Notes are created from raw class material with the scripts in `scripts/` and the
 - The viewer renders a note and links to the other pages of the same topic.
 - A summary has a table of contents and ends with a link to its exam page.
 - An exam page contains a flashcard deck, a quick overview exam and a full exam. The pass mark is always 50%, following the Austrian grading regulation (LBVO).
-- Settings offer a system, light or dark theme. The browser stores the choice.
+- Settings offer a system, light or dark theme, and the system language, English or German. The browser stores the choices.
 
 ### Constraints
 
 - The app remains a static site without a backend, accounts or tracking.
 - Notes remain `.mdp` files rendered by `@markusharnusek/markdown-plus`, and the app continues to use the package's design tokens (`--md-*`).
-- Interface text is in English. Note content is in German unless the author requests another language.
+- Interface text is in English and German, including the controls inside notes. It is neither formal nor personal: German text avoids both "du" and "Sie". The texts of the note controls come from the package. Note content is in German unless the author requests another language.
 - Every URL must work on a static host, including under a base path such as `/examnotes/`.
 - Folder and file names are never displayed.
 

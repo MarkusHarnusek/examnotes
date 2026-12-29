@@ -186,6 +186,10 @@ input {
 	gap: var(--md-space-2) var(--md-space-4);
 }
 
+.setting + .setting {
+	margin-top: var(--md-space-4);
+}
+
 .options {
 	display: flex;
 	padding: var(--md-space-1);
@@ -337,7 +341,7 @@ main:focus-visible {
 /* The proportions are fixed, so the columns do not move while the search changes. */
 .topic-row {
 	display: grid;
-	grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) 6rem 9rem;
+	grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) 6rem 14rem;
 	gap: var(--md-space-6);
 	align-items: baseline;
 	padding: var(--md-space-2) var(--md-space-4);
@@ -439,6 +443,13 @@ main:focus-visible {
 
 	.topic-date-label {
 		display: inline;
+	}
+}
+
+/* The date and the German names of the pages do not fit next to each other. */
+@media (max-width: 28rem) {
+	.topic-row {
+		grid-template-columns: minmax(0, 1fr);
 	}
 }
 
