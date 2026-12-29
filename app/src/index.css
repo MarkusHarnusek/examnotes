@@ -79,10 +79,106 @@ body {
 	color: var(--md-text);
 }
 
-/* The icon, not the button's box, lines up with the page margin. */
-.theme-toggle {
+/* The last icon, not its button's box, lines up with the page margin. */
+.nav-actions {
+	display: flex;
 	margin-left: auto;
 	margin-right: -0.625rem;
+}
+
+/* === Settings === */
+.settings {
+	width: min(26rem, 100% - 2 * var(--md-space-4));
+	padding: 0; /* The content covers the window: see the click handler in Settings.tsx */
+	border: var(--md-border-width) solid var(--md-border);
+	border-radius: var(--md-radius-lg);
+	background: var(--md-bg);
+	color: var(--md-text);
+}
+
+.settings::backdrop {
+	background: rgb(0 0 0 / 50%);
+}
+
+.settings-content {
+	padding: var(--md-space-4) var(--md-space-6) var(--md-space-6);
+}
+
+.settings-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: var(--md-space-4);
+	margin-right: -0.625rem;
+}
+
+.settings-header h2 {
+	margin: 0;
+	font-size: var(--md-heading-5);
+	font-weight: 600;
+	line-height: var(--md-line-height-tight);
+}
+
+.setting {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--md-space-2) var(--md-space-4);
+}
+
+.options {
+	display: flex;
+	padding: 2px;
+	border-radius: var(--md-radius);
+	background: var(--md-surface-hover);
+	font-size: var(--md-text-xs);
+	line-height: 1;
+}
+
+.options label {
+	position: relative;
+	display: grid;
+	place-items: center;
+	height: 1.75rem;
+	padding: 0.14em var(--md-space-3) 0; /* League Spartan sits high in its line box */
+	border-radius: var(--md-radius-sm);
+	color: var(--md-text-muted);
+	cursor: pointer;
+	transition:
+		background-color var(--md-duration) var(--md-ease),
+		color var(--md-duration) var(--md-ease);
+}
+
+.options label:hover {
+	color: var(--md-text);
+}
+
+.options label:has(:checked) {
+	background: var(--md-bg);
+	box-shadow: 0 1px 2px rgb(0 0 0 / 15%);
+	color: var(--md-text);
+}
+
+.options label:has(:focus-visible) {
+	outline: 2px solid var(--md-focus);
+}
+
+@media (pointer: coarse) {
+	.options label {
+		height: var(--md-tap-target);
+	}
+}
+
+/* Invisible, but still reachable with the keyboard and by screen readers. */
+.options input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: inherit;
 }
 
 /* === Home === */
