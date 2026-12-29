@@ -1,4 +1,49 @@
 /* Page styles use the converter's design tokens, set by the `markdown-theme` class on <html>. */
+
+/*
+ * === Type scale ===
+ * The site uses these four sizes only; weight and color provide any further hierarchy. They are
+ * in rem, so the reader's browser font size scales them.
+ */
+:root {
+	--font-size-sm: 0.875rem; /* 14px: labels, controls, code and secondary text */
+	--font-size-md: 1.125rem; /* 18px: body and minor headings */
+	--font-size-lg: 1.5rem; /* 24px: section headings */
+	--font-size-xl: 2.5rem; /* 40px: note titles and exam results */
+}
+
+/* The converter's own scale. This also replaces the smaller headings it sets for small screens. */
+.markdown-body,
+.markdown-theme {
+	--md-text-xs: var(--font-size-sm);
+	--md-text-sm: var(--font-size-sm);
+	--md-text-md: var(--font-size-md);
+	--md-heading-6: var(--font-size-md);
+	--md-heading-5: var(--font-size-md);
+	--md-heading-4: var(--font-size-lg); /* Exam and deck titles; h4 is set below */
+	--md-heading-3: var(--font-size-lg);
+	--md-heading-2: var(--font-size-lg);
+	--md-heading-1: var(--font-size-xl);
+}
+
+/*
+ * Layout: every page uses these two values. Spacing inside components uses only
+ * --md-space-1, -2, -4 and -6 (4, 8, 16 and 24px).
+ */
+:root {
+	--page-margin: var(--md-space-6); /* Between the content and the sides of the window */
+	--section-spacing: var(--md-space-6); /* Below the bars, and between the blocks of a page */
+	--icon-size: 1.25rem; /* Matches the size in Icon.tsx */
+	--icon-button-size: 2.5rem;
+	--icon-inset: calc((var(--icon-button-size) - var(--icon-size)) / 2); /* From a button's edge to its icon */
+}
+
+@media (max-width: 40rem) {
+	:root {
+		--page-margin: var(--md-space-4);
+	}
+}
+
 *,
 *::before,
 *::after {
@@ -15,8 +60,13 @@ body {
 	background: var(--md-bg);
 	color: var(--md-text);
 	font-family: var(--md-font-sans);
-	font-size: var(--md-text-md);
+	font-size: var(--font-size-md);
 	line-height: var(--md-line-height);
+}
+
+button,
+input {
+	font: inherit;
 }
 
 #root {
@@ -40,9 +90,9 @@ body {
 	display: flex;
 	flex: none;
 	align-items: center;
-	gap: var(--md-space-3);
+	gap: var(--md-space-2);
 	height: 3.5rem;
-	padding-inline: var(--md-space-6);
+	padding-inline: var(--page-margin);
 	border-bottom: var(--md-border-width) solid var(--md-border);
 }
 
@@ -61,8 +111,8 @@ body {
 .icon-button {
 	display: grid;
 	place-items: center;
-	width: 2.5rem;
-	height: 2.5rem;
+	width: var(--icon-button-size);
+	height: var(--icon-button-size);
 	padding: 0;
 	border: 0;
 	border-radius: var(--md-radius);
@@ -83,12 +133,13 @@ body {
 .nav-actions {
 	display: flex;
 	margin-left: auto;
-	margin-right: -0.625rem;
+	margin-right: calc(-1 * var(--icon-inset));
 }
 
 /* === Settings === */
 .settings {
-	width: min(26rem, 100% - 2 * var(--md-space-4));
+	width: min(26rem, 100% - 2 * var(--page-margin));
+	max-width: none; /* The browser's own limit would exceed the page margin */
 	padding: 0; /* The content covers the window: see the click handler in Settings.tsx */
 	border: var(--md-border-width) solid var(--md-border);
 	border-radius: var(--md-radius-lg);
@@ -109,12 +160,12 @@ body {
 	align-items: center;
 	justify-content: space-between;
 	margin-bottom: var(--md-space-4);
-	margin-right: -0.625rem;
+	margin-right: calc(-1 * var(--icon-inset));
 }
 
 .settings-header h2 {
 	margin: 0;
-	font-size: var(--md-heading-5);
+	font-size: var(--font-size-lg);
 	font-weight: 600;
 	line-height: var(--md-line-height-tight);
 }
@@ -129,10 +180,10 @@ body {
 
 .options {
 	display: flex;
-	padding: 2px;
+	padding: var(--md-space-1);
 	border-radius: var(--md-radius);
 	background: var(--md-surface-hover);
-	font-size: var(--md-text-xs);
+	font-size: var(--font-size-sm);
 	line-height: 1;
 }
 
@@ -141,7 +192,7 @@ body {
 	display: grid;
 	place-items: center;
 	height: 1.75rem;
-	padding: 0.14em var(--md-space-3) 0; /* League Spartan sits high in its line box */
+	padding: 0.14em var(--md-space-2) 0; /* League Spartan sits high in its line box */
 	border-radius: var(--md-radius-sm);
 	color: var(--md-text-muted);
 	cursor: pointer;
@@ -186,9 +237,9 @@ body {
 	display: flex;
 	flex: 1;
 	flex-direction: column;
-	gap: var(--md-space-4);
+	gap: var(--section-spacing);
 	min-height: 0;
-	padding: var(--md-space-6) var(--md-space-6) 0;
+	padding: var(--section-spacing) var(--page-margin) 0;
 }
 
 .search {
@@ -196,12 +247,11 @@ body {
 	width: 100%;
 	max-width: 28rem;
 	height: var(--md-tap-target);
-	padding: 0.14em var(--md-space-3) 0; /* League Spartan sits high in its line box */
+	padding: 0.14em var(--md-space-4) 0; /* League Spartan sits high in its line box */
 	border: var(--md-border-width) solid var(--md-border);
 	border-radius: var(--md-radius);
 	background: var(--md-surface);
 	color: inherit;
-	font: inherit;
 }
 
 .search::placeholder {
@@ -222,14 +272,18 @@ table {
 
 th,
 td {
-	padding: var(--md-space-3) var(--md-space-6) var(--md-space-3) 0;
 	border-bottom: var(--md-border-width) solid var(--md-border);
 	text-align: left;
 	vertical-align: baseline;
 }
 
-:is(th, td):first-child {
-	padding-left: var(--md-space-3);
+/* Limited to Home: these would otherwise override the padding of tables inside notes. */
+.home :is(th, td) {
+	padding: var(--md-space-2) var(--md-space-6) var(--md-space-2) 0;
+}
+
+.home :is(th, td):first-child {
+	padding-left: var(--md-space-4); /* In line with the text of the search field */
 }
 
 th {
@@ -237,7 +291,7 @@ th {
 	top: 0;
 	background: var(--md-bg);
 	color: var(--md-text-muted);
-	font-size: var(--md-text-sm);
+	font-size: var(--font-size-sm);
 	font-weight: 500;
 	white-space: nowrap;
 }
@@ -292,7 +346,12 @@ tr:hover a {
 .viewer .markdown-frame {
 	flex: 1;
 	min-height: 0;
-	padding-inline: var(--md-space-6);
+	padding-inline: var(--page-margin);
+}
+
+/* Inside the body, so that the sticky numbers of an exam reach the top edge of the frame. */
+.viewer .markdown-frame > .markdown-body {
+	padding-block: var(--section-spacing);
 }
 
 .viewer .markdown-frame:focus-visible {
@@ -304,7 +363,7 @@ tr:hover a {
 	flex: none;
 	gap: var(--md-space-6);
 	overflow-x: auto;
-	padding-inline: var(--md-space-6);
+	padding-inline: var(--page-margin);
 	border-bottom: var(--md-border-width) solid var(--md-border);
 }
 
@@ -339,27 +398,87 @@ tr:hover a {
 	border: var(--md-border-width) dashed var(--md-text-muted);
 	border-radius: var(--md-radius);
 	color: var(--md-text-muted);
-	font-size: var(--md-text-sm);
+	font-size: var(--font-size-sm);
 }
 
 .message {
 	margin: 0;
-	padding: var(--md-space-6);
+	padding: var(--section-spacing) var(--page-margin);
 	color: var(--md-text-muted);
 }
 
+/* === Note typography: converter rules that do not follow the type scale === */
+.markdown-heading {
+	text-wrap: balance;
+}
+
+/* Headings that share a size differ in weight, then in color. */
+h3.markdown-heading {
+	font-weight: 500;
+}
+
+h4.markdown-heading {
+	font-size: var(--font-size-md);
+}
+
+h5.markdown-heading {
+	color: var(--md-text-muted);
+}
+
+h6.markdown-heading {
+	color: var(--md-text-muted);
+	font-weight: 500;
+}
+
+.markdown-subscript,
+.markdown-superscript,
+.markdown-footnote-ref,
+.markdown-code,
+.markdown-key,
+.markdown-key-plus {
+	font-size: var(--font-size-sm);
+}
+
+.markdown-heading .markdown-code,
+.markdown-math,
+.markdown-centered > .markdown-math,
+.markdown-mark {
+	font-size: inherit;
+}
+
+/* Centers the mark, now as large as the text, on the first line. */
+.markdown-option > .markdown-mark,
+.markdown-order-item > .markdown-mark {
+	margin-top: calc((var(--md-line-height) * 1em - 1em) / 2);
+}
+
+/* The converter lays out diagrams for text in px, so their text must not scale with rem. */
+.markdown-figure {
+	--font-size-sm: 14px;
+	overflow: visible; /* The unit of a chart can reach slightly beyond its left edge */
+}
+
+/* Room for that unit where the diagram is as wide as its scroll container. */
+.markdown-centered:has(> .markdown-figure) {
+	margin-inline: calc(-1 * var(--md-space-1));
+	padding-inline: var(--md-space-1);
+}
+
+.markdown-figure-text,
+.markdown-figure-label,
+.markdown-figure-box,
+.markdown-figure-edge-label,
+.markdown-figure-end-text,
+.markdown-figure-small,
+.markdown-entity-kind,
+.markdown-entity-note,
+.markdown-chart-label,
+.markdown-pie-label,
+.markdown-venn-text {
+	font-size: var(--font-size-sm);
+}
+
 @media (max-width: 40rem) {
-	.nav,
-	.siblings,
-	.message,
-	.viewer .markdown-frame {
-		padding-inline: var(--md-space-4);
-	}
-
-	.home {
-		padding: var(--md-space-4) var(--md-space-4) 0;
-	}
-
 	.search {
 		max-width: none;
 	}
