@@ -1,4 +1,4 @@
-import { readMeta, type DocumentMeta } from '@markusharnusek/markdown-converter'
+import { readMeta, type DocumentMeta } from '@markusharnusek/markdown-plus'
 import { images, sources } from 'virtual:data'
 
 export interface Note {

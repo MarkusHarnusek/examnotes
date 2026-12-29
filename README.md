@@ -4,7 +4,7 @@ A web app for browsing and reading `.mdp` notes.
 
 ## Run
 
-Requires Node.js 22 or later. The `@markusharnusek/markdown-converter` package is hosted on GitHub Packages, so the installation needs a GitHub token with the `read:packages` scope in `GITHUB_TOKEN`.
+Requires Node.js 22 or later. The `@markusharnusek/markdown-plus` package is hosted on GitHub Packages, so the installation needs a GitHub token with the `read:packages` scope in `GITHUB_TOKEN`.
 
 ```sh
 cd app

@@ -1,4 +1,4 @@
-import { attachMarkdown, convertMarkdown, findHeading, scrollToHeading } from '@markusharnusek/markdown-converter'
+import { attachMarkdown, convertMarkdown, findHeading, scrollToHeading } from '@markusharnusek/markdown-plus'
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { linkTo, type Location, type Navigate } from './navigation'
 import { findItemOf, findLinkedNote, resolveImage, type Note } from './notes'

@@ -177,7 +177,7 @@ language: de
 
 ## `.mdp` Syntax Reference
 
-The syntax is defined by the `@markusharnusek/markdown-converter` package. Its type definitions are in `app/node_modules/@markusharnusek/markdown-converter/lib`, and `index.js.map` in the same folder embeds the full source. Consult the source for elements or options that are not listed here. Do not invent syntax.
+The syntax is defined by the `@markusharnusek/markdown-plus` package. Its type definitions are in `app/node_modules/@markusharnusek/markdown-plus/lib`, and the `*.js.map` files in the same folder embed the full source. Consult the source for elements or options that are not listed here. Do not invent syntax.
 
 A block starts with `#name` and ends with `#name` plus `e`, such as `#def` and `#defe`. Tags must start their line. Boxes with all of their text on the tag line need no end tag.
 
@@ -265,7 +265,7 @@ The app does not display syntax problems, so a successful build does not prove t
 ```sh
 node --input-type=module -e "
 import { readFileSync } from 'node:fs'
-import { convertMarkdown } from '@markusharnusek/markdown-converter'
+import { convertMarkdown } from '@markusharnusek/markdown-plus'
 for (const path of process.argv.slice(1)) {
   const { meta, metaIssues, issues, exams, cardSets } = convertMarkdown(readFileSync(path, 'utf8'))
   console.log(path, JSON.stringify({ title: meta?.title, metaIssues, issues, exams, decks: cardSets.map((set) => set.cards.length) }, null, 2))
