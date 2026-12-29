@@ -1,5 +1,6 @@
+import { useEffect, useLayoutEffect, useRef, type Ref } from 'react'
 import { linkTo, type Navigate } from './navigation'
-import { items, searchItems } from './notes'
+import { items, searchItems, type SearchResult } from './notes'
 
 interface HomeProps {
   query: string
@@ -7,63 +8,172 @@ interface HomeProps {
   navigate: Navigate
 }
 
-/** The metadata that the table shows. The search covers all fields. */
-const COLUMNS = [
-  { field: 'title', label: 'Name' },
-  { field: 'subject', label: 'Subject' },
-  { field: 'description', label: 'Description' },
-]
+/** The state of the list when a topic was opened, to restore it when the reader returns. */
+const lastView = { query: '', scrollTop: 0, directory: '' }
+
+const isTextField = (target: EventTarget | null) =>
+  target instanceof HTMLElement && target.closest('input, textarea, select, [contenteditable]') !== null
+
+const toCount = (count: number) => `${count} ${count === 1 ? 'topic' : 'topics'}`
+
+/** Keeps the order of the results, which are sorted by subject. */
+function groupBySubject(results: SearchResult[]) {
+  const groups = new Map<string, SearchResult[]>()
+  for (const result of results) {
+    const subject = result.item.fields.subject ?? 'Other'
+    const group = groups.get(subject)
+    if (group) group.push(result)
+    else groups.set(subject, [result])
+  }
+  return [...groups]
+}
 
 export function Home({ query, onQueryChange, navigate }: HomeProps) {
+  const main = useRef<HTMLElement>(null)
+  const search = useRef<HTMLInputElement>(null)
+  const lastOpened = useRef<HTMLAnchorElement>(null)
+
+  // Runs only when the view opens. The query is then the one of the history entry.
+  useLayoutEffect(() => {
+    if (main.current && query === lastView.query) main.current.scrollTop = lastView.scrollTop
+    lastOpened.current?.focus({ preventScroll: true })
+  }, [])
+
+  useEffect(() => {
+    const focusSearch = (event: KeyboardEvent) => {
+      if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return
+      if (isTextField(event.target) || document.querySelector('dialog[open]')) return
+      event.preventDefault()
+      search.current?.focus()
+    }
+    window.addEventListener('keydown', focusSearch)
+    return () => window.removeEventListener('keydown', focusSearch)
+  }, [])
+
   if (items.length === 0) {
     return (
-      <main className="message">
-        There are no notes yet. 
+      <main className="message" tabIndex={-1}>
+        There are no topics yet.
       </main>
     )
   }
 
   const results = searchItems(query)
+  const isFiltered = query.trim() !== ''
+
+  const changeQuery = (next: string) => {
+    if (main.current) main.current.scrollTop = 0
+    onQueryChange(next)
+  }
+
+  const clearSearch = () => {
+    changeQuery('')
+    search.current?.focus()
+  }
+
+  const open: Navigate = (path) => {
+    lastView.query = query
+    lastView.scrollTop = main.current?.scrollTop ?? 0
+    lastView.directory = items.find(({ notes }) => notes.some((note) => note.path === path))?.directory ?? ''
+    navigate(path)
+  }
+
   return (
-    <main className="home">
-      <input
-        type="search"
-        className="search"
-        placeholder="Search notes"
-        aria-label="Search notes"
-        value={query}
-        onChange={(event) => onQueryChange(event.target.value)}
-      />
-      <div className="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              {COLUMNS.map(({ field, label }) => (
-                <th key={field} scope="col">
-                  {label}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {results.map(({ directory, notes, fields }) => {
-              const { path } = notes[0]!
-              return (
-                <tr key={directory} onClick={() => navigate(path)}>
-                  {COLUMNS.map(({ field }) => (
-                    <td key={field} data-field={field}>
-                      {field === 'title' ? <a {...linkTo(path, navigate)}>{fields.title}</a> : fields[field]}
-                    </td>
-                  ))}
-                </tr>
-              )
-            })}
-          </tbody>
-        </table>
-      </div>
-      <p className="no-results" role="status">
-        {results.length === 0 && `No notes match “${query.trim()}”.`}
+    <main ref={main} className="home" tabIndex={-1}>
+      <h1 className="visually-hidden">Topics</h1>
+      <p className="intro">Summaries and practice exams for our class tests.</p>
+      <p className="result-count" role="status">
+        {results.length === 0
+          ? `No topics match “${query.trim()}”.`
+          : isFiltered
+            ? `${results.length} of ${toCount(items.length)}`
+            : toCount(items.length)}
       </p>
+      <div className="search-bar">
+        <input
+          ref={search}
+          type="search"
+          className="search"
+          placeholder="Search topics"
+          aria-label="Search topics"
+          aria-keyshortcuts="/"
+          value={query}
+          onChange={(event) => changeQuery(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' && isFiltered && results.length === 1) open(results[0]!.item.notes[0]!.path)
+          }}
+        />
+      </div>
+      {results.length === 0 ? (
+        <p className="no-results">
+          Try a subject or a keyword.{' '}
+          <button type="button" className="text-button" onClick={clearSearch}>
+            Clear search
+          </button>
+        </p>
+      ) : (
+        // Not a <table>: the rows are grids, and browsers may drop the semantics of a table with another display.
+        <div className="topics" role="table" aria-label="Topics">
+          <div role="rowgroup">
+            <div className="topic-row topic-header" role="row">
+              <span role="columnheader">Name</span>
+              <span role="columnheader">Description</span>
+              <span role="columnheader">Test date</span>
+              <span role="columnheader">Pages</span>
+            </div>
+          </div>
+          {groupBySubject(results).map(([subject, group]) => (
+            <div key={subject} role="rowgroup" aria-label={subject}>
+              <div className="topic-subject" role="row">
+                <span role="rowheader">{subject}</span>
+              </div>
+              {group.map((result) => (
+                <TopicRow
+                  key={result.item.directory}
+                  {...result}
+                  open={open}
+                  titleRef={result.item.directory === lastView.directory ? lastOpened : undefined}
+                />
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
     </main>
+  )
+}
+
+interface TopicRowProps extends SearchResult {
+  open: Navigate
+  titleRef?: Ref<HTMLAnchorElement>
+}
+
+function TopicRow({ item: { notes, fields, testDate }, matches, open, titleRef }: TopicRowProps) {
+  return (
+    <div className="topic-row topic" role="row">
+      <span role="cell">
+        <a ref={titleRef} className="topic-title" {...linkTo(notes[0]!.path, open)}>
+          {fields.title}
+        </a>
+      </span>
+      <span role="cell">
+        {fields.description}
+        {matches.length > 0 && <span className="topic-matches">Contains: {matches.join(', ')}</span>}
+      </span>
+      <span role="cell" className="topic-date">
+        {testDate && <span className="topic-date-label">Test: </span>}
+        {testDate}
+      </span>
+      <span role="cell" className="topic-pages">
+        {notes.map(
+          ({ path, kind }) =>
+            kind && (
+              <a key={path} aria-label={`${kind}: ${fields.title}`} {...linkTo(path, open)}>
+                {kind}
+              </a>
+            ),
+        )}
+      </span>
+    </div>
   )
 }

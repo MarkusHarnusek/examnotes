@@ -1,5 +1,5 @@
 import { attachMarkdown, convertMarkdown, findHeading, scrollToHeading } from '@markusharnusek/markdown-plus'
-import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { linkTo, type Location, type Navigate } from './navigation'
 import { findItemOf, findLinkedNote, resolveImage, type Note } from './notes'
 
@@ -17,9 +17,9 @@ function createMissingImage(image: HTMLImageElement): HTMLElement {
 }
 
 /** Converts the note, and points its images to their files. Returns null when the conversion fails. */
-function render(note: Note) {
+function render(note: Note, source: string) {
   try {
-    const { html, codeBlocks, headings } = convertMarkdown(note.source)
+    const { html, codeBlocks, headings } = convertMarkdown(source)
     // Images inside a template are not loaded, so the unresolved paths cause no requests.
     const template = document.createElement('template')
     template.innerHTML = html
@@ -37,9 +37,32 @@ function render(note: Note) {
   }
 }
 
+/** The text of the note: undefined while it loads, and null when it cannot be loaded. */
+function useSource(note: Note) {
+  const [source, setSource] = useState<string | null>()
+
+  useEffect(() => {
+    let isCurrent = true
+    note.loadSource().then(
+      (text) => {
+        if (isCurrent) setSource(text)
+      },
+      (error) => {
+        console.error(`${note.path}: The note cannot be loaded.`, error)
+        if (isCurrent) setSource(null)
+      },
+    )
+    return () => {
+      isCurrent = false
+    }
+  }, [note])
+  return source
+}
+
 export function Viewer({ note, location, navigate }: ViewerProps) {
+  const source = useSource(note)
   // The memo also keeps the identity of `html`: a new object would make React reset the note's controls.
-  const page = useMemo(() => render(note), [note])
+  const page = useMemo(() => (source ? render(note, source) : null), [note, source])
   const frame = useRef<HTMLDivElement>(null)
   const navigateRef = useRef(navigate)
   navigateRef.current = navigate
@@ -74,21 +97,29 @@ export function Viewer({ note, location, navigate }: ViewerProps) {
 
   const siblings = findItemOf(note)?.notes ?? []
   return (
-    <main className="viewer">
+    <main className="viewer" aria-busy={source === undefined} tabIndex={-1}>
       {siblings.length > 1 && (
-        <nav className="siblings" aria-label="Notes in this folder">
+        <nav className="siblings" aria-label="Pages of this topic">
           {siblings.map((sibling) => (
             <a
               key={sibling.path}
               aria-current={sibling === note ? 'page' : undefined}
               {...linkTo(sibling.path, navigate)}
             >
-              {sibling.title}
+              {sibling.kind ?? sibling.title}
             </a>
           ))}
         </nav>
       )}
-      {note.source.trim() === '' ? (
+      {source === undefined ? (
+        <p className="message loading" role="status">
+          Loading…
+        </p>
+      ) : source === null ? (
+        <p className="message" role="alert">
+          This note could not be loaded. Check your connection, then reload the page.
+        </p>
+      ) : source.trim() === '' ? (
         <p className="message">This note is empty.</p>
       ) : page ? (
         <div

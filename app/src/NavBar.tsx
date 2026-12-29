@@ -5,25 +5,26 @@ import { Settings } from './Settings'
 import { useTheme } from './theme'
 
 interface NavBarProps {
-  showBack: boolean
+  /** Absent in the Home view, which has no back button. */
+  onBack?(): void
   navigate: Navigate
 }
 
-export function NavBar({ showBack, navigate }: NavBarProps) {
-  const { theme, isDark, setTheme } = useTheme()
+export function NavBar({ onBack, navigate }: NavBarProps) {
+  const { theme, isDark, setTheme, toggleTheme } = useTheme()
 
   return (
     <header className="nav">
       <a className="nav-logo" aria-label="examnotes, home" {...linkTo(null, navigate)}>
         <Logo />
       </a>
-      {showBack && (
-        <button type="button" className="icon-button" aria-label="Back" title="Back" onClick={() => navigate(null)}>
+      {onBack && (
+        <button type="button" className="icon-button" aria-label="Back" title="Back" onClick={onBack}>
           <Icon path="M19 12H5m7-7-7 7 7 7" />
         </button>
       )}
       <div className="nav-actions">
-        <ThemeToggle isDark={isDark} onToggle={() => setTheme(isDark ? 'light' : 'dark')} />
+        <ThemeToggle isDark={isDark} onToggle={toggleTheme} />
         <Settings theme={theme} onThemeChange={setTheme} />
       </div>
     </header>

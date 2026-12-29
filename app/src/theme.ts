@@ -49,5 +49,8 @@ export function useTheme() {
     saveTheme(next)
     setThemeState(next)
   }
-  return { theme, isDark, setTheme }
+  /** Switches between light and dark. Follows the system again when that has the same result. */
+  const toggleTheme = () => setTheme(isDark !== isSystemDark ? 'system' : isDark ? 'light' : 'dark')
+
+  return { theme, isDark, setTheme, toggleTheme }
 }

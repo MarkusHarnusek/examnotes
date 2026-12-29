@@ -37,7 +37,7 @@ Notes are created from raw class material with the scripts in `scripts/` and the
 
 ### Functionality
 
-- Home lists all topics in a table with name, subject and description. The search covers all metadata fields, including those that the table does not show.
+- Home lists all topics in a table, grouped by subject, with name, description, test date and links to the summary and the exam. The search covers the headings of the notes and all metadata fields except language, creation date, update date and difficulty. A row shows which hidden value matched.
 - The viewer renders a note and links to the other pages of the same topic.
 - A summary has a table of contents and ends with a link to its exam page.
 - An exam page contains a flashcard deck, a quick overview exam and a full exam. The pass mark is always 50%, following the Austrian grading regulation (LBVO).

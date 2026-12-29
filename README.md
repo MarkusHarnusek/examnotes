@@ -28,7 +28,7 @@ app/data/
       graph.png
 ```
 
-- Each folder that directly contains `.mdp` files is one row of the table. When a folder contains several, the row combines their metadata, and the viewer shows links to switch between them.
+- Each folder that directly contains `.mdp` files is one topic, and one row of the table. When a folder contains several, the row combines their metadata, and the viewer shows links to switch between them. Files named `SUMMARY.mdp` and `EXAM.mdp`, with or without a number such as `1-`, are labeled "Summary" and "Exam", and the row links to each of them.
 - Image paths in a note are relative to the note's folder: `![Graph](graph.png)`. File names are case-sensitive.
 - `[[Title]]` and `[[Title#Heading]]` link to another note by its title.
 - The development server reloads when files change. A deployed site needs a new build.
@@ -44,4 +44,4 @@ semester: 3
 #metae
 ```
 
-`title` and `subject` are required. The optional standard fields are `topic`, `description`, `tags`, `author`, `language`, `created`, `updated`, `exam` (dates as `YYYY-MM-DD`) and `difficulty` (1 to 5). The table shows the title (as "Name"), subject and description. The search covers all fields, including custom ones. Folder and file names are never displayed. Notes without a title appear as "Untitled", and the browser console lists all metadata problems.
+`title` and `subject` are required. The optional standard fields are `topic`, `description`, `tags`, `author`, `language`, `created`, `updated`, `exam` (dates as `YYYY-MM-DD`) and `difficulty` (1 to 5). The table groups the topics by subject, with the latest test first, and shows the title (as "Name"), description and exam date. The search covers these fields, `topic`, `tags`, `author`, custom fields and the headings of the notes, but not `language`, `created`, `updated` and `difficulty`. Folder and file names are never displayed. Notes without a title appear as "Untitled", and the browser console lists all metadata problems.

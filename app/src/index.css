@@ -44,6 +44,12 @@
 	}
 }
 
+@media (pointer: coarse) {
+	:root {
+		--icon-button-size: var(--md-tap-target);
+	}
+}
+
 *,
 *::before,
 *::after {
@@ -98,6 +104,8 @@ input {
 
 .nav-logo {
 	display: flex;
+	align-items: center;
+	min-height: var(--icon-button-size);
 	color: var(--md-text);
 	border-radius: var(--md-radius-sm);
 }
@@ -207,7 +215,7 @@ input {
 
 .options label:has(:checked) {
 	background: var(--md-bg);
-	box-shadow: 0 1px 2px rgb(0 0 0 / 15%);
+	box-shadow: inset 0 0 0 1px var(--md-text-muted);
 	color: var(--md-text);
 }
 
@@ -233,13 +241,52 @@ input {
 }
 
 /* === Home === */
+/* The whole page scrolls, so that a short screen keeps only the search in view. */
 .home {
-	display: flex;
+	position: relative;
 	flex: 1;
-	flex-direction: column;
-	gap: var(--section-spacing);
 	min-height: 0;
-	padding: var(--section-spacing) var(--page-margin) 0;
+	overflow-y: auto;
+	padding-inline: var(--page-margin);
+	scroll-padding-top: 8rem; /* A focused link stays clear of the search */
+}
+
+.home > * {
+	max-width: 72rem;
+}
+
+/* A view receives the focus when it opens, but it is not a control. */
+main:focus-visible {
+	outline: none;
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.intro {
+	margin: 0;
+	padding-top: var(--section-spacing);
+	color: var(--md-text-muted);
+	text-wrap: balance;
+}
+
+.search-bar {
+	position: sticky;
+	z-index: 1;
+	top: 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--md-space-2) var(--md-space-4);
+	padding-block: var(--md-space-4);
+	background: var(--md-bg);
 }
 
 .search {
@@ -248,7 +295,7 @@ input {
 	max-width: 28rem;
 	height: var(--md-tap-target);
 	padding: 0.14em var(--md-space-4) 0; /* League Spartan sits high in its line box */
-	border: var(--md-border-width) solid var(--md-border);
+	border: var(--md-border-width) solid var(--md-text-muted);
 	border-radius: var(--md-radius);
 	background: var(--md-surface);
 	color: inherit;
@@ -259,11 +306,156 @@ input {
 	opacity: 1;
 }
 
-.table-scroll {
-	min-height: 0;
-	overflow: auto;
+.result-count {
+	min-width: 0;
+	margin: 0;
+	padding-top: var(--md-space-1, 0.25rem);
+	color: var(--md-text-muted);
+	font-size: var(--font-size-sm);
+	overflow-wrap: anywhere;
 }
 
+.no-results {
+	margin: 0;
+	color: var(--md-text-muted);
+}
+
+.text-button {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--md-link);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+	cursor: pointer;
+}
+
+.topics {
+	padding-bottom: var(--section-spacing);
+}
+
+/* The proportions are fixed, so the columns do not move while the search changes. */
+.topic-row {
+	display: grid;
+	grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) 6rem 9rem;
+	gap: var(--md-space-6);
+	align-items: baseline;
+	padding: var(--md-space-2) var(--md-space-4);
+	border-bottom: var(--md-border-width) solid var(--md-border);
+	color: var(--md-text-muted);
+	line-height: 1.4;
+	overflow-wrap: break-word;
+}
+
+.topic-header,
+.topic-subject {
+	font-size: var(--font-size-sm);
+	font-weight: 500;
+}
+
+.topic-subject {
+	padding: var(--md-space-6) var(--md-space-4) var(--md-space-2);
+	border-bottom: var(--md-border-width) solid var(--md-border);
+	color: var(--md-text-muted);
+}
+
+.topic {
+	position: relative;
+}
+
+.topic:hover {
+	background: var(--md-surface);
+}
+
+.topic-title {
+	color: var(--md-text);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+/* The link covers the row, so every way to open a link works on all of it. */
+.topic-title::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+}
+
+.topic:hover .topic-title {
+	color: var(--md-link);
+}
+
+.topic-matches {
+	display: block;
+	font-size: var(--font-size-sm);
+}
+
+.topic-date {
+	font-variant-numeric: tabular-nums;
+}
+
+.topic-date-label {
+	display: none;
+}
+
+/* Above the link that covers the row. */
+.topic-pages {
+	position: relative;
+	display: flex;
+	gap: var(--md-space-4);
+	justify-self: start;
+}
+
+.topic-pages a {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-color: var(--md-border);
+	text-underline-offset: 0.2em;
+}
+
+.topic-pages a:hover {
+	color: var(--md-link);
+	text-decoration-color: currentColor;
+}
+
+@media (max-width: 48rem) {
+	.topic-row {
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: var(--md-space-1) var(--md-space-4);
+	}
+
+	.topic > :nth-child(-n + 2) {
+		grid-column: 1 / -1;
+	}
+
+	/* Hidden from view only: it still names the columns for screen readers. */
+	.topic-header {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	.topic-date-label {
+		display: inline;
+	}
+}
+
+@media (pointer: coarse) {
+	.topic-pages a {
+		display: grid;
+		place-items: center;
+		min-width: var(--md-tap-target);
+		height: var(--md-tap-target);
+	}
+
+	.topic {
+		align-items: center;
+	}
+}
+
+/* === Tables inside notes === */
 table {
 	width: 100%;
 	border-collapse: separate; /* Collapsed borders do not stick with the header */
@@ -275,15 +467,6 @@ td {
 	border-bottom: var(--md-border-width) solid var(--md-border);
 	text-align: left;
 	vertical-align: baseline;
-}
-
-/* Limited to Home: these would otherwise override the padding of tables inside notes. */
-.home :is(th, td) {
-	padding: var(--md-space-2) var(--md-space-6) var(--md-space-2) 0;
-}
-
-.home :is(th, td):first-child {
-	padding-left: var(--md-space-4); /* In line with the text of the search field */
 }
 
 th {
@@ -304,14 +487,6 @@ td {
 	overflow-wrap: break-word;
 }
 
-td[data-field='title'] {
-	min-width: 11rem;
-}
-
-td[data-field='description'] {
-	min-width: 16rem;
-}
-
 tbody tr {
 	cursor: pointer;
 }
@@ -328,11 +503,6 @@ td a {
 
 tr:hover a {
 	color: var(--md-link);
-}
-
-.no-results {
-	margin: 0;
-	color: var(--md-text-muted);
 }
 
 /* === Viewer === */
@@ -399,6 +569,21 @@ tr:hover a {
 	border-radius: var(--md-radius);
 	color: var(--md-text-muted);
 	font-size: var(--font-size-sm);
+}
+
+.message a {
+	color: var(--md-link);
+}
+
+/* A fast load shows no message. */
+.loading {
+	animation: appear 0s 300ms both;
+}
+
+@keyframes appear {
+	from {
+		visibility: hidden;
+	}
 }
 
 .message {
