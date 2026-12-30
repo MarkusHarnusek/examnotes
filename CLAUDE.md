@@ -4,6 +4,8 @@
 
 NEVER commit or push any code even if explicitly told to do so.
 
+After each task give the user a suggested commit message
+
 ALWAYS have markdown files be all uppercase
 
 ## Exam Notes
