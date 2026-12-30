@@ -603,6 +603,31 @@ tr:hover a {
 	color: var(--md-text-muted);
 }
 
+/* === Page scroll: the setting that hides the bars, applied in bars.ts === */
+/* The whole page scrolls instead of the view, so the bars move out of sight with the content. */
+.page-scroll,
+.page-scroll body,
+.page-scroll #root {
+	height: auto;
+}
+
+.page-scroll #root {
+	min-height: 100vh;
+	min-height: 100dvh;
+}
+
+.page-scroll:has(.home) {
+	scroll-padding-top: 8rem; /* As in .home */
+}
+
+.page-scroll .home,
+.page-scroll .viewer,
+.page-scroll .viewer .markdown-frame {
+	flex: 1 0 auto;
+	height: auto;
+	overflow: visible;
+}
+
 /* === Note typography: converter rules that do not follow the type scale === */
 .markdown-heading {
 	text-wrap: balance;

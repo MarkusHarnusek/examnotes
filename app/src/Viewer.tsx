@@ -95,6 +95,11 @@ export function Viewer({ note, location, navigate }: ViewerProps) {
     }
   }, [note, page])
 
+  // A note opens at its top. The page would keep the position of the previous view when it scrolls as a whole.
+  useLayoutEffect(() => {
+    document.documentElement.scrollTop = 0
+  }, [])
+
   // A change of language must not scroll back to the heading.
   const scrolledLocation = useRef<Location>(null)
   useEffect(() => {

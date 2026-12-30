@@ -41,7 +41,7 @@ Notes are created from raw class material with the scripts in `scripts/` and the
 - The viewer renders a note and links to the other pages of the same topic.
 - A summary has a table of contents and ends with a link to its exam page.
 - An exam page contains a flashcard deck, a quick overview exam and a full exam. The pass mark is always 50%, following the Austrian grading regulation (LBVO).
-- Settings offer a system, light or dark theme, and the system language, English or German. The browser stores the choices.
+- Settings offer a system, light or dark theme, and the system language, English or German. On small screens, another setting, off by default, lets the navigation bar and the topic tabs scroll away with the page. The browser stores the choices.
 
 ### Constraints
 

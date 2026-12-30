@@ -1,8 +1,9 @@
 import { createHash } from 'node:crypto'
-import { createReadStream, existsSync, readdirSync, readFileSync } from 'node:fs'
+import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { extname, join, relative, sep } from 'node:path'
 import { convertMarkdown, readMeta } from '@markusharnusek/markdown-plus'
 import type { Plugin } from 'vite'
+import { layoutFiles, measurePages } from './measure-pages'
 
 const MODULE_ID = 'virtual:data'
 const RESOLVED_ID = `\0${MODULE_ID}`
@@ -63,12 +64,37 @@ export function dataPlugin(dataDir: string): Plugin {
       .map((entry) => relative(dataDir, join(entry.parentPath, entry.name)).split(sep).join('/'))
   }
 
+  let isBuild = false
+
+  /** The page breaks of each note. Empty lists when they cannot be measured during development. */
+  async function readBreaks(notes: { path: string; source: string; language?: string }[], imagePaths: string[]) {
+    const imageVersion = imagePaths.map((path) => {
+      const { size, mtimeMs } = statSync(join(dataDir, path))
+      return [path, size, mtimeMs]
+    })
+    try {
+      return await measurePages(
+        notes.map(({ path, ...note }) => ({ ...note, file: join(dataDir, path) })),
+        dataDir,
+        JSON.stringify(imageVersion),
+      )
+    } catch (error) {
+      if (isBuild) throw error
+      console.warn('The notes have no pages, because their page breaks cannot be measured.', error)
+      return notes.map(() => [])
+    }
+  }
+
   return {
     name: 'examnotes-data',
 
+    configResolved(config) {
+      isBuild = config.command === 'build'
+    },
+
     resolveId: (id) => (id === MODULE_ID || id.startsWith(SOURCE_PREFIX) ? `\0${id}` : undefined),
 
-    load(id) {
+    async load(id) {
       if (!id.startsWith(RESOLVED_ID)) return
       const files = listFiles()
       const notes = files.filter((path) => extensionOf(path) === '.mdp')
@@ -79,9 +105,16 @@ export function dataPlugin(dataDir: string): Plugin {
         return path && `export default ${JSON.stringify(readSource(path))}`
       }
 
-      const pages = notes.map((path) => {
-        const loadSource = `() => import('${SOURCE_PREFIX}${toId(path)}').then((module) => module.default)`
-        return `{ ...${JSON.stringify(readPage(path, readSource(path)))}, loadSource: ${loadSource} }`
+      for (const file of layoutFiles) this.addWatchFile(file)
+      const sources = notes.map((path) => ({ path, source: readSource(path) }))
+      const infos = sources.map(({ path, source }) => readPage(path, source))
+      const breaks = await readBreaks(
+        sources.map((note, i) => ({ ...note, language: infos[i]!.meta?.language ?? undefined })),
+        files.filter(isImage),
+      )
+      const pages = infos.map((info, i) => {
+        const loadSource = `() => import('${SOURCE_PREFIX}${toId(info.path)}').then((module) => module.default)`
+        return `{ ...${JSON.stringify({ ...info, breaks: breaks[i] })}, loadSource: ${loadSource} }`
       })
       return [
         `export const pages = [${pages.join(',\n')}]`,

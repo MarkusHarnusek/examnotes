@@ -1,6 +1,7 @@
 import { LANGUAGES } from '@markusharnusek/markdown-plus'
 import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useHidesBars } from './bars'
 import { Icon } from './Icon'
 import { LANGUAGE_NAMES, useLanguageChoice, type LanguageChoice } from './i18n'
 import type { Theme } from './theme'
@@ -12,11 +13,13 @@ interface SettingsProps {
 
 const THEMES: Theme[] = ['system', 'light', 'dark']
 const LANGUAGE_CHOICES: LanguageChoice[] = ['system', ...LANGUAGES]
+const SWITCH_STATES = ['off', 'on'] as const
 
 /** The settings button and the window that it opens above the current page. Changes apply immediately. */
 export function Settings({ theme, onThemeChange }: SettingsProps) {
   const { t } = useTranslation()
   const [language, setLanguage] = useLanguageChoice()
+  const { hidesBars, isMobile, setHidesBars } = useHidesBars()
   const dialog = useRef<HTMLDialogElement>(null)
   const close = () => dialog.current?.close()
 
@@ -62,6 +65,15 @@ export function Settings({ theme, onThemeChange }: SettingsProps) {
             value={language}
             onChange={setLanguage}
           />
+          {isMobile && (
+            <Setting
+              name="hide-bars"
+              label={t('hideBars')}
+              options={SWITCH_STATES.map((value) => ({ value, label: t(value) }))}
+              value={hidesBars ? 'on' : 'off'}
+              onChange={(value) => setHidesBars(value === 'on')}
+            />
+          )}
         </div>
       </dialog>
     </>

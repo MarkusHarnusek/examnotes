@@ -40,6 +40,9 @@ export const de: typeof en = {
   },
   language: 'Sprache',
   systemLanguage: 'System',
+  hideBars: 'Leisten beim Scrollen ausblenden',
+  off: 'Aus',
+  on: 'Ein',
 
   topicPages: 'Seiten zu diesem Thema',
   loading: 'Wird geladen …',

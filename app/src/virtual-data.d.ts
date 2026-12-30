@@ -7,6 +7,8 @@ declare module 'virtual:data' {
     /** Null when the file has no readable metadata. */
     meta: DocumentMeta | null
     headings: string[]
+    /** The index of the unit with which each page starts: see pagination.ts. Empty when not measured. */
+    breaks: number[]
     loadSource(): Promise<string>
   }
 

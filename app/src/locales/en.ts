@@ -37,6 +37,9 @@ export const en = {
   },
   language: 'Language',
   systemLanguage: 'System',
+  hideBars: 'Hide bars on scroll',
+  off: 'Off',
+  on: 'On',
 
   topicPages: 'Pages of this topic',
   loading: 'Loading…',

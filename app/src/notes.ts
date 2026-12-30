@@ -13,6 +13,8 @@ export interface Note {
   /** The metadata as display text, by field name. Only fields that the file sets. */
   fields: Record<string, string>
   headings: string[]
+  /** The start of each page: see pagination.ts. Empty when the note has no pages. */
+  breaks: number[]
 }
 
 /** A directory that directly contains `.mdp` files. */
@@ -23,6 +25,8 @@ export interface Item {
   fields: Record<string, string>
   /** The date of the test as DD.MM.YYYY, or "". */
   testDate: string
+  /** The pages of all notes, or 0 when they are unknown. */
+  pageCount: number
 }
 
 export interface SearchResult {
@@ -58,7 +62,8 @@ function toItem(directory: string, notes: Note[]): Item {
     fields[name] = [...new Set(values)].join(', ')
   }
   const testDate = (fields.exam ?? '').replace(/(\d{4})-(\d{2})-(\d{2})/g, '$3.$2.$1')
-  return { directory, notes, fields, testDate }
+  const pageCount = notes.reduce((sum, { breaks }) => sum + breaks.length, 0)
+  return { directory, notes, fields, testDate, pageCount }
 }
 
 function groupByDirectory(notes: Note[]): Item[] {
@@ -73,9 +78,9 @@ function groupByDirectory(notes: Note[]): Item[] {
 }
 
 const notes = pages
-  .map(({ path, meta, headings, loadSource }): Note => {
+  .map(({ path, meta, headings, breaks, loadSource }): Note => {
     const fields = meta ? toFields(meta) : {}
-    return { path, loadSource, title: fields.title, kind: kindOf(path), fields, headings }
+    return { path, loadSource, title: fields.title, kind: kindOf(path), fields, headings, breaks }
   })
   .sort((a, b) => compare(a.path, b.path))
 

@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, type Ref } from 'react'
 import { useTranslation } from 'react-i18next'
+import { scrollerOf } from './bars'
 import { linkTo, type Navigate } from './navigation'
 import { items, searchItems, type SearchResult } from './notes'
 
@@ -35,7 +36,7 @@ export function Home({ query, onQueryChange, navigate }: HomeProps) {
 
   // Runs only when the view opens. The query is then the one of the history entry.
   useLayoutEffect(() => {
-    if (main.current && query === lastView.query) main.current.scrollTop = lastView.scrollTop
+    if (main.current) scrollerOf(main.current).scrollTop = query === lastView.query ? lastView.scrollTop : 0
     lastOpened.current?.focus({ preventScroll: true })
   }, [])
 
@@ -62,7 +63,7 @@ export function Home({ query, onQueryChange, navigate }: HomeProps) {
   const isFiltered = query.trim() !== ''
 
   const changeQuery = (next: string) => {
-    if (main.current) main.current.scrollTop = 0
+    if (main.current) scrollerOf(main.current).scrollTop = 0
     onQueryChange(next)
   }
 
@@ -73,7 +74,7 @@ export function Home({ query, onQueryChange, navigate }: HomeProps) {
 
   const open: Navigate = (path) => {
     lastView.query = query
-    lastView.scrollTop = main.current?.scrollTop ?? 0
+    lastView.scrollTop = main.current ? scrollerOf(main.current).scrollTop : 0
     lastView.directory = items.find(({ notes }) => notes.some((note) => note.path === path))?.directory ?? ''
     navigate(path)
   }
