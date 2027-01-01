@@ -1,0 +1,294 @@
+#meta
+title: Differenzialrechnung
+subject: Mathe
+topic: Differenzialrechnung, Unstetigkeitsstellen, Ableitungen
+description: Grenzwerte, Stetigkeit, Differenzenquotient, Differenzialquotient und Ableitungsregeln
+tags: Grenzwerte, Asymptoten, Stetigkeit, Ableitungsregeln
+author: Markus Harnusek
+language: de
+created: 2027-01-01
+updated: 2027-01-01
+difficulty: 3
+#metae
+
+# Differenzialrechnung
+
+#toc(2-3)
+
+## Grenzwerte für x gegen unendlich
+
+Ein Grenzwert beschreibt, welchem Wert sich eine Funktion annähert. Zuerst geht es um das Verhalten für sehr große $x$ (rechts außen) und sehr kleine $x$ (links außen).
+
+### Definition
+
+#def[Grenzwert für x gegen unendlich] $g$ ist der Grenzwert von $f(x)$ für $x \to \infty$, wenn es zu jedem $\varepsilon > 0$ eine Stelle $x_0$ gibt, sodass für alle $x > x_0$ stets $|f(x) - g| < \varepsilon$ gilt.
+
+Man schreibt $\lim\limits_{x \to \infty} f(x) = g$. Für $x \to -\infty$ gilt die Definition analog (dann für alle $x < x_0$).
+
+Anschaulich: Egal wie schmal man den Streifen um $g$ wählt, ab einer gewissen Stelle bleibt der Graph in diesem Streifen.
+
+#def[Uneigentlicher Grenzwert] Die Funktionswerte wachsen oder fallen unbeschränkt. Man schreibt $\lim f(x) = +\infty$ oder $\lim f(x) = -\infty$.
+
+### Beispiele mit Exponentialfunktionen
+
+Für $f(x) = 17 \cdot e^{-0.08x}$ wird der Nenner immer größer, daher geht der Bruch gegen $0$:
+
+$$\lim\limits_{x \to \infty} 17 \cdot e^{-0.08x} = \lim\limits_{x \to \infty} \frac{17}{e^{0.08x}} = 0$$
+
+Auch bei $f(x) = \frac{20}{1 + e^{0.3x}}$ wächst der Nenner unbeschränkt:
+
+$$\lim\limits_{x \to \infty} \frac{20}{1 + e^{0.3x}} = 0$$
+
+Für $x \to -\infty$ geht bei dieser Funktion $e^{0.3x}$ gegen $0$, der Grenzwert ist daher $20$. Sie hat also die zwei waagrechten Asymptoten $y = 0$ und $y = 20$.
+
+## Asymptoten
+
+#def[Asymptote] Eine Gerade $a(x)$ ist eine Asymptote der Funktion $y = f(x)$, wenn $\lim\limits_{x \to \infty} |f(x) - a(x)| = 0$ oder $\lim\limits_{x \to -\infty} |f(x) - a(x)| = 0$ gilt.
+
+Der Abstand zwischen Graph und Gerade wird also beliebig klein. Daneben gibt es **senkrechte Asymptoten** $x = x_0$, denen sich der Graph in der Nähe einer Definitionslücke annähert.
+
+Beispiel: $f(x) = \frac{1}{x}$ mit $D = \mathbb{R} \setminus \{0\}$ hat die senkrechte Asymptote $a_1: x = 0$ und die waagrechte Asymptote $a_2: y = 0$.
+
+#plot(1/x, -5..5, -5..5)
+
+## Gebrochen rationale Funktionen
+
+Eine gebrochen rationale Funktion ist ein Bruch aus zwei Polynomen, dem Zähler $Z$ und dem Nenner $N$. Ihr Verhalten für $x \to \pm\infty$ hängt davon ab, welcher **Grad** (höchste Potenz) größer ist. Ist der Zählergrad kleiner als der Nennergrad, heißt der Bruch **echt** gebrochen rational.
+
+| Gradvergleich | Verhalten für $x \to \pm\infty$ | Asymptote oder Grenzkurve |
+| --- | --- | --- |
+| Zählergrad kleiner als Nennergrad | Grenzwert $0$ | $y = 0$ |
+| Zählergrad gleich Nennergrad | Grenzwert ist der Quotient der höchsten Koeffizienten | waagrechte Gerade |
+| Zählergrad um $1$ größer | uneigentlicher Grenzwert | schräge Gerade |
+| Zählergrad um mindestens $2$ größer | uneigentlicher Grenzwert | Grenzkurve (keine Gerade) |
+
+### Zähler kleiner oder gleich Nenner
+
+$$f(x) = \frac{2}{x^2 + 1}, \quad \lim\limits_{x \to \pm\infty} f(x) = 0, \quad a: y = 0$$
+
+$$f(x) = \frac{2x^2}{x^2 + 1}, \quad \lim\limits_{x \to \pm\infty} f(x) = 2, \quad a: y = 2$$
+
+### Zähler größer als Nenner: Polynomdivision
+
+#ex[Schräge Asymptote] Untersuche $f(x) = \frac{x^3 + x + 2}{x^2 + 1}$.
+#step Höchste Potenzen herausheben
+$f(x) = \frac{x^3 (1 + \frac{1}{x^2} + \frac{2}{x^3})}{x^2 (1 + \frac{1}{x^2})}$. Die Klammern gehen gegen $1$, übrig bleibt das Verhalten von $x$. Daher ist $\lim\limits_{x \to \infty} f(x) = +\infty$ und $\lim\limits_{x \to -\infty} f(x) = -\infty$.
+#step Polynomdivision
+$(x^3 + x + 2) : (x^2 + 1) = x$ mit Rest $2$, also $f(x) = x + \frac{2}{x^2 + 1}$.
+#solution
+Der echt gebrochen rationale Rest $\frac{2}{x^2 + 1}$ geht gegen $0$. Die Asymptote ist $a: y = x$.
+#exe
+
+#ex[Grenzkurve] Untersuche $f(x) = \frac{x^3 - x^2 + 8}{8x - 8}$ mit $D = \mathbb{R} \setminus \{1\}$.
+#step Polynomdivision
+$(x^3 - x^2 + 8) : (8x - 8) = \frac{x^2}{8}$ mit Rest $8$, also $f(x) = \frac{x^2}{8} + \frac{8}{8x - 8} = \frac{x^2}{8} + \frac{1}{x - 1}$.
+#solution
+Die senkrechte Asymptote ist $a_1: x = 1$. Für $x \to \pm\infty$ geht $\frac{1}{x - 1}$ gegen $0$, die Grenzkurve ist $a_2: y = \frac{x^2}{8}$.
+#exe
+
+## Stetigkeit
+
+Nun geht es um das Verhalten an einer bestimmten Stelle $x_0$. Man kann sich $x_0$ von links oder von rechts nähern.
+
+#formula[Einseitige Grenzwerte] g_L = \lim\limits_{x \to x_0^-} f(x), \quad g_R = \lim\limits_{x \to x_0^+} f(x)
+g_L :: linksseitiger Grenzwert (x kommt von kleineren Werten) :: -
+g_R :: rechtsseitiger Grenzwert (x kommt von größeren Werten) :: -
+#formulae
+
+#key $f$ ist an der Stelle $x_0$ **stetig**, wenn $g_L = g_R = f(x_0)$ gilt. Andernfalls ist $f$ dort unstetig.
+
+Beispiel: Für $f(x) = x^2 - 3x + 2$ mit $D = \mathbb{R}$ und $x_0 = 1$ ist $f(1) = 0$, $g_L = 0$ und $g_R = 0$. Die Funktion ist an der Stelle $1$ stetig.
+
+## Unstetigkeitsstellen
+
+Es gibt drei Arten: Polstelle, Lücke und Sprungstelle. Polstelle und Lücke sind **Definitionslücken**, also Stellen, die nicht zur Definitionsmenge gehören: $D = \mathbb{R} \setminus \{x_0\}$.
+
+### Polstelle
+
+#def[Polstelle] Definitionslücke, an der $f(x_0)$ nicht definiert ist und $g_L$ und $g_R$ uneigentliche Grenzwerte sind ($\pm\infty$).
+
+Beispiel: $f(x) = \frac{1}{x^2 - 4}$ mit $D = \mathbb{R} \setminus \{-2; 2\}$.
+
+| Stelle | $g_L$ | $g_R$ |
+| --- | --- | --- |
+| $x_0 = -2$ | $+\infty$ | $-\infty$ |
+| $x_0 = 2$ | $-\infty$ | $+\infty$ |
+
+Beide Stellen sind **Polstellen mit Vorzeichenwechsel**, weil die Funktionswerte von einer Seite zur anderen das Vorzeichen wechseln. Ohne Vorzeichenwechsel gehen beide Seiten in dieselbe Richtung, etwa bei $\frac{1}{x^2}$ an der Stelle $0$ (beide $+\infty$).
+
+### Lücke (hebbare Unstetigkeit)
+
+#def[Lücke] Definitionslücke, an der $g_L$ und $g_R$ als endliche Werte existieren und $g_L = g_R$ gilt.
+
+Beispiel: $f(x) = \frac{x^2 - 4}{x + 2}$ mit $D = \mathbb{R} \setminus \{-2\}$. Man zerlegt in Faktoren und kürzt:
+
+$$g_L = g_R = \lim\limits_{x \to -2} \frac{(x + 2)(x - 2)}{x + 2} = \lim\limits_{x \to -2} (x - 2) = -4$$
+
+Die Lücke lässt sich schließen, indem man den Grenzwert als Funktionswert festlegt. Das Ergebnis heißt **stetige Fortsetzung**:
+
+$$\overline{f}(x) = \begin{cases} \frac{x^2 - 4}{x + 2} & x \neq -2 \\ -4 & x = -2 \end{cases}$$
+
+### Sprungstelle
+
+#def[Sprungstelle] Stelle $x_0$, an der $g_L$ und $g_R$ als endliche Werte existieren, aber $g_L \neq g_R$ gilt.
+
+Beispiel: Die Vorzeichenfunktion $f(x) = \operatorname{sgn}(x)$ ist $-1$ für $x < 0$, $0$ für $x = 0$ und $1$ für $x > 0$. An der Stelle $0$ ist $g_L = -1$ und $g_R = 1$. Sie ist auf ganz $\mathbb{R}$ definiert und dennoch bei $0$ unstetig.
+
+## Differenzenquotient
+
+Die Differenzialrechnung untersucht, wie schnell sich Funktionswerte ändern. Der erste Schritt ist die durchschnittliche Änderung zwischen zwei Stellen.
+
+#formula[Differenzenquotient] \frac{\Delta y}{\Delta x} = \frac{y_2 - y_1}{x_2 - x_1}
+\Delta y :: Änderung der Funktionswerte :: -
+\Delta x :: Länge des Intervalls :: -
+#formulae
+
+Er gibt die **mittlere Änderungsrate** von $f$ im Intervall $[x_1; x_2]$ an und ist die Steigung der **Sekante**, also der Geraden durch zwei Punkte des Graphen.
+
+Beispiel: Ein Körper legt den Weg $s(t) = \frac{a}{2} t^2$ mit $a = 8 \, \mathrm{m/s^2}$ zurück. Gesucht ist die mittlere Geschwindigkeit im Intervall $[3; 5]$ (Zeit in Sekunden):
+
+$$\overline{v} = \frac{s(5) - s(3)}{5 - 3} = \frac{100 - 36}{2} = 32 \, \mathrm{m/s}$$
+
+## Differenzialquotient
+
+Lässt man das Intervall immer kleiner werden, rücken die beiden Punkte zusammen und die Sekante geht in die **Tangente** über, die den Graphen im Punkt berührt.
+
+#formula[Differenzialquotient] \frac{dy}{dx} = \lim\limits_{\Delta x \to 0} \frac{f(x + \Delta x) - f(x)}{\Delta x}
+\frac{dy}{dx} :: Differenzialquotient, gesprochen dy nach dx (d steht für Differenzial) :: -
+\Delta x :: Abstand der beiden Stellen :: -
+#formulae
+
+Er gibt die **momentane Änderungsrate** an der Stelle $x$ an und ist die Steigung der Tangente an den Graphen an dieser Stelle.
+
+#vs[Differenzenquotient][Differenzialquotient]
+Änderungsrate :: mittlere :: momentane
+Bezug :: Intervall :: einzelne Stelle
+Gerade :: Sekante :: Tangente
+Grenzwert :: keiner :: Abstand geht gegen 0
+#vse
+
+### Tangentengleichung
+
+Die Tangente hat die Form $t: y = kx + d$. Man erhält sie in drei Schritten:
+
+#flow
+Steigung k als Differenzialquotient berechnen -> Berührpunkt mit f(x0) bestimmen
+Berührpunkt mit f(x0) bestimmen -> Punkt einsetzen und d berechnen
+#flowe
+
+#ex[Tangente] Bestimme die Tangente an $f(x) = 2x^2$ an der Stelle $x_0 = 1$.
+#step Steigung berechnen
+$k = \lim\limits_{\Delta x \to 0} \frac{2(1 + \Delta x)^2 - 2}{\Delta x} = \lim\limits_{\Delta x \to 0} \frac{4 \Delta x + 2 \Delta x^2}{\Delta x} = \lim\limits_{\Delta x \to 0} (4 + 2 \Delta x) = 4$
+#step Punkt einsetzen
+$f(1) = 2$, also $2 = 4 \cdot 1 + d$ und damit $d = -2$.
+#solution
+$t: y = 4x - 2$
+#exe
+
+#plot(2x^2, 4x - 2, -1..3, -3..9)
+
+## h-Methode und Ableitungsfunktion
+
+Bei der h-Methode schreibt man $h$ statt $\Delta x$. Vorgehen: einsetzen, ausmultiplizieren, $h$ herausheben und kürzen, dann $h$ gegen $0$ gehen lassen.
+
+$$f'(x) = \lim\limits_{h \to 0} \frac{f(x + h) - f(x)}{h}$$
+
+### Steigung in einem Punkt
+
+Für $f(x) = \frac{1}{2} x^2 - 1$ an der Stelle $x_0 = 1$:
+
+$$f'(1) = \lim\limits_{h \to 0} \frac{\frac{1}{2}(1 + h)^2 - 1 - (\frac{1}{2} - 1)}{h} = \lim\limits_{h \to 0} \frac{h (1 + \frac{1}{2} h)}{h} = 1$$
+
+### Steigung an jeder Stelle
+
+Rechnet man mit allgemeinem $x$, erhält man eine neue Funktion, die an jeder Stelle die Steigung angibt: die **Steigungsfunktion** oder **Ableitung** $f'(x)$. Für $f(x) = x^2 - 1$:
+
+$$f'(x) = \lim\limits_{h \to 0} \frac{(x + h)^2 - 1 - (x^2 - 1)}{h} = \lim\limits_{h \to 0} \frac{h (2x + h)}{h} = 2x$$
+
+Damit ist $f'(1) = 2$, $f'(3) = 6$, $f'(-1) = -2$ und $f'(0) = 0$. Genauso folgt für $f(x) = 2x^2$ die Ableitung $f'(x) = 4x$.
+
+#def[Differenzieren] Das Bestimmen der Ableitung.
+
+#def[Differenzierbar] Eine Funktion heißt differenzierbar, wenn der Differenzialquotient an jeder Stelle $x_0$ existiert.
+
+### Steigungswinkel
+
+Die Steigung der Tangente ist der Tangens des Steigungswinkels $\alpha$, den sie mit der positiven x-Achse einschließt:
+
+$$k = \frac{dy}{dx} = f'(x) = \tan(\alpha), \quad \alpha = \arctan(k)$$
+
+#ex[Steigungswinkel und Tangente] Gegeben ist $f(x) = \frac{1}{2} x^2 + 1$, gesucht sind Winkel und Tangente bei $x_0 = 1$.
+#step Ableitung mit der h-Methode
+$f'(x) = \lim\limits_{h \to 0} \frac{xh + \frac{1}{2} h^2}{h} = \lim\limits_{h \to 0} (x + \frac{1}{2} h) = x$, also $f'(1) = 1$.
+#step Winkel
+$\alpha = \arctan(1) = 45^\circ$
+#step Tangente
+$f(1) = \frac{3}{2}$, also $\frac{3}{2} = 1 \cdot 1 + d$ und damit $d = \frac{1}{2}$.
+#solution
+$\alpha = 45^\circ$ und $t: y = x + \frac{1}{2}$
+#exe
+
+## Ableitungsregeln
+
+Mit den Regeln leitet man ab, ohne jedes Mal den Grenzwert zu berechnen.
+
+### Konstante, Potenz, Faktor und Summe
+
+| Regel | Funktion | Ableitung | Beispiel |
+| --- | --- | --- | --- |
+| Konstante | $f(x) = c$, $c \in \mathbb{R}$ | $f'(x) = 0$ | $3$ wird zu $0$ |
+| Potenzregel | $f(x) = x^n$, $n \in \mathbb{R}$ | $f'(x) = n x^{n-1}$ | $x^3$ wird zu $3x^2$ |
+| Faktorregel | $k \cdot f(x)$ | $k \cdot f'(x)$ | $3x^5$ wird zu $15x^4$ |
+| Summenregel | $f_1(x) \pm f_2(x)$ | $f_1'(x) \pm f_2'(x)$ | jeden Summanden einzeln ableiten |
+
+Weitere Beispiele zur Potenzregel: $x^4$ wird zu $4x^3$, und $x^{1/2}$ wird zu $\frac{1}{2} x^{-1/2}$.
+
+Beispiel zur Summenregel:
+
+$$f(x) = 3x^4 - 7x^3 + 2x^2 - x + 1, \quad f'(x) = 12x^3 - 21x^2 + 4x - 1$$
+
+### Produktregel
+
+$$f(x) = u(x) \cdot v(x), \quad f'(x) = u'(x) \cdot v(x) + v'(x) \cdot u(x)$$
+
+- $f(x) = (5x - 2) \cdot e^x$ ergibt $f'(x) = 5 e^x + e^x (5x - 2)$.
+- $f(x) = x^2 (2x^3 - 7x)$ ergibt $f'(x) = 2x (2x^3 - 7x) + (6x^2 - 7) x^2$.
+
+#mistake $(u \cdot v)' = u' \cdot v'$ :: $(u \cdot v)' = u' v + v' u$
+
+### Quotientenregel
+
+$$f(x) = \frac{u(x)}{v(x)}, \quad f'(x) = \frac{u'(x) \cdot v(x) - v'(x) \cdot u(x)}{(v(x))^2}$$
+
+Die Reihenfolge im Zähler ist wichtig, weil dort subtrahiert wird. Beispiel:
+
+$$f(x) = \frac{x^3}{x^2 + 3}, \quad f'(x) = \frac{3x^2 (x^2 + 3) - 2x \cdot x^3}{(x^2 + 3)^2}$$
+
+### Kettenregel
+
+Sie gilt für verschachtelte Funktionen: Eine innere Funktion $u$ steckt in einer äußeren Funktion $v$.
+
+$$f(x) = v(u(x)), \quad f'(x) = v'(u(x)) \cdot u'(x)$$
+
+#mnemonic Äußere Ableitung mal innere Ableitung.
+
+| Funktion | innere Funktion | innere Ableitung | Ergebnis |
+| --- | --- | --- | --- |
+| $(x^2 - x)^3$ | $x^2 - x$ | $2x - 1$ | $3 (x^2 - x)^2 (2x - 1)$ |
+| $e^{x^2}$ | $x^2$ | $2x$ | $e^{x^2} \cdot 2x$ |
+
+### Besondere Ableitungen
+
+| $f(x)$ | $f'(x)$ |
+| --- | --- |
+| $e^x$ | $e^x$ |
+| $a^x$ | $a^x \cdot \ln(a)$ |
+| $\ln(x)$ | $\frac{1}{x}$ |
+| $\log_a(x)$ | $\frac{1}{x \cdot \ln(a)}$ |
+| $\sin(x)$ | $\cos(x)$ |
+| $\cos(x)$ | $-\sin(x)$ |
+| $\tan(x)$ | $1 + \tan^2(x) = \frac{1}{\cos^2(x)}$ |
+
+## Prüfung
+
+[Teste dein Wissen]([[Differenzialrechnung]])
